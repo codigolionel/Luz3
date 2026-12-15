@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "public/politica-de-privacidad.html"
+        ],
+        "createdAt": "2026-12-15T19:08:12.695Z",
+        "reason": "User specified violet brand identity for Luz de Rosa"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "public/politica-de-privacidad.html"
+        ],
+        "createdAt": "2026-12-15T19:08:13.196Z",
+        "reason": "User requested a warm cream or vanilla base for Luz de Rosa"
+      }
+    ]
+  }
+}

@@ -1,7 +1,10 @@
+import { reservationLink } from "@/lib/whatsapp";
 import { forwardRef } from "react";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import type { Product } from "@/data/types";
+import { ChevronRight } from "@/components/ui/BrandIcons";
+import { getCategoryButtonColors } from "@/data/categoryColors";
 
 interface ProductCardProps {
   product: Product;
@@ -34,12 +37,7 @@ const cardVariants: Variants = {
 
 const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCard({ product, index, onOpen }, ref) {
   const handleReserve = () => {
-    const messageText =
-      `Hola, quiero hacer una reserva.\n\n` +
-      `Algo como :` + ` ${product.title}\n\n`;
-    const encodedText = encodeURIComponent(messageText);
-    const whatsappUrl = `https://wa.me/5491125419191?text=${encodedText}`;
-    window.open(whatsappUrl, "_blank");
+    window.open(reservationLink(product.title), "_blank", "noopener,noreferrer");
   };
 
   const handleOpen = () => onOpen?.(product);
@@ -52,7 +50,7 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
       initial="hidden"
       animate="visible"
       exit="exit"
-      className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-md shadow-black/[0.04] ring-1 ring-black/[0.04] transition-shadow duration-500 hover:shadow-xl hover:shadow-rose/10 hover:ring-rose/20 cursor-pointer"
+      className="pastry-card pastry-lift group relative flex flex-col overflow-hidden bg-white cursor-pointer"
       onClick={handleOpen}
     >
       {/* ── Image Container ── */}
@@ -70,7 +68,7 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
       </div>
 
       {/* ── Content ── */}
-      <div className="flex flex-1 flex-col p-5 pt-4">
+      <div className="pastry-panel relative -mt-5 flex flex-1 flex-col rounded-t-[1.25rem] bg-white p-5">
         <h3 className="font-serif text-xl font-bold leading-snug text-chocolate transition-colors duration-300 group-hover:text-rose md:text-xl">
           {product.title}
         </h3>
@@ -86,9 +84,9 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
               e.stopPropagation();
               handleReserve();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-white border border-rose w-full px-4 py-3 font-sans text-base font-bold tracking-wide text-rose shadow-sm transition-colors hover:bg-rose hover:text-white"
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-sans text-base font-semibold text-chocolate transition-colors lg:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${getCategoryButtonColors(product.category)}`}
           >
-            RESERVA YA
+            Reservá ya <ChevronRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
       </div>

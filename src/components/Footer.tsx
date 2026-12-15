@@ -1,8 +1,17 @@
+import { whatsappLink } from "@/lib/whatsapp";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import { useEffect, useRef, useState } from "react";
 import { Instagram, Facebook } from "lucide-react";
 import { ChevronUp } from "@/components/ui/BrandIcons";
-import { motion } from "framer-motion";
+import cartela from "@/assets/cartela-luz.webp";
+
+const navigation = [
+  { id: "", label: "Inicio" },
+  { id: "about", label: "Quién soy" },
+  { id: "catalogo", label: "Productos" },
+  { id: "gallery", label: "Mi trabajo" },
+  { id: "faq", label: "Preguntas frecuentes" },
+];
 
 const Footer = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -60,113 +69,32 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-chocolate text-white relative">
-      <motion.div
-        className="container mx-auto px-6 md:px-8 py-20 max-w-7xl"
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-0 items-stretch">
+    <footer className="site-footer relative mt-14 text-white">
+      <div className="mx-auto max-w-6xl px-6 md:px-10">
+        <a href="#" aria-label="Luz de Rosa, volver al inicio"
+          onClick={(event) => { event.preventDefault(); scrollToTop(); }}
+          className="mx-auto block w-[min(72vw,19rem)]">
+          <img src={cartela} alt="Pastelería artesanal Luz de Rosa" width="1200" height="643"
+            className="h-auto w-full drop-shadow-md" loading="lazy" />
+        </a>
 
-          {/* Left Column: Contact and Navigation */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:pr-12">
-            <div>
-              <h3 className="font-serif text-xs font-bold tracking-[0.2em] text-white uppercase">
-                contacto
-              </h3>
-              <div className="h-[1.5px] w-6 bg-white/25 mt-2 mb-6"></div>
-              <ul className="space-y-4 text-base lg:text-sm font-sans text-white/85">
-                <li>
-                  <span className="font-semibold text-white">Celular:</span> <a className="underline underline-offset-4 decoration-white/40 hover:decoration-white" href="https://wa.me/5491125419191" target="_blank" rel="noopener noreferrer">+54 9 11 2541 9191</a>
-                </li>
-                <li>
-                  <span className="font-semibold text-white">Email:</span> B_romina2024@hotmail.com
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-serif text-xs font-bold tracking-[0.2em] text-white uppercase">
-                navegación
-              </h3>
-              <div className="h-[1.5px] w-6 bg-white/25 mt-2 mb-6"></div>
-              <ul className="space-y-3 text-base lg:text-sm font-sans text-white/85">
-                <li>
-                  <a
-                    href="#"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToTop();
-                    }}
-                  >
-                    Inicio
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#catalogo"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToId("catalogo");
-                    }}
-                  >
-                    Productos
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#gallery"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToId("gallery");
-                    }}
-                  >
-                    Mi trabajo
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#about"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToId("about");
-                    }}
-                  >
-                    Quién Soy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="#faq"
-                    className="hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      scrollToId("faq");
-                    }}
-                  >
-                    FAQ
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Center Column: Logo and Socials */}
-          <div className="lg:px-12 border-t lg:border-t-0 lg:border-x border-white/15 py-8 lg:py-0 flex flex-col items-center justify-center text-center">
-            <h2 className="font-serif text-[2.75rem] md:text-[3.5rem] font-extrabold tracking-tighter text-white mb-8 leading-none">
-              Luz de Rosa
-            </h2>
-            <div className="flex items-center gap-4">
+        <div className="grid gap-8 py-9 text-center md:grid-cols-2 md:gap-10 md:py-12 md:text-left lg:grid-cols-[1.1fr_0.85fr_1.25fr]">
+          <div>
+            <h2 className="footer-heading">Contacto</h2>
+            <address className="mb-4 flex flex-col items-center gap-2 not-italic md:items-start">
+              <a className="footer-link text-xl font-bold" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                +54 9 11 2541 9191
+              </a>
+              <a className="footer-link break-all" href="mailto:B_romina2024@hotmail.com">
+                B_romina2024@hotmail.com
+              </a>
+            </address>
+            <div className="flex items-center justify-center gap-3 md:justify-start">
               <a
                 href="https://www.instagram.com/luz_de_rosa_pasteleria?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
                 target="_blank"
                 rel="noreferrer"
-                className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center bg-white/10 text-white/80 transition-all hover:bg-white/15 hover:text-white hover:border-white/40 hover:-translate-y-0.5"
+                className="footer-social"
                 aria-label="Instagram"
               >
                 <Instagram className="w-5 h-5" strokeWidth={1.75} />
@@ -175,14 +103,14 @@ const Footer = () => {
                 href="https://www.facebook.com/luz.de.rosa.2025"
                 target="_blank"
                 rel="noreferrer"
-                className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center bg-white/10 text-white/80 transition-all hover:bg-white/15 hover:text-white hover:border-white/40 hover:-translate-y-0.5"
+                className="footer-social"
                 aria-label="Facebook"
               >
                 <Facebook className="w-5 h-5" strokeWidth={1.75} />
               </a>
               <a
-                href="https://wa.me/5491125419191"
-                className="w-12 h-12 rounded-full border border-white/25 flex items-center justify-center bg-white/10 text-white/80 transition-all hover:bg-white/15 hover:text-white hover:border-white/40 hover:-translate-y-0.5"
+                href={whatsappLink()}
+                className="footer-social"
                 aria-label="WhatsApp"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -198,19 +126,29 @@ const Footer = () => {
               </a>
             </div>
 
-            <div className="mt-6">
-              <a
-                href="/privacy"
-                className="text-white/90 hover:text-white text-base font-sans transition-colors underline underline-offset-4"
-              >
-                Política de Privacidad
-              </a>
-            </div>
           </div>
 
-          {/* Right Column: Mini Map & Privacy Policy */}
-          <div className="lg:pl-12 flex flex-col justify-between">
-            <div className="w-full" ref={mapMountRef}>
+          <nav aria-label="Navegación del pie de página">
+            <h2 className="footer-heading">Navegación</h2>
+            <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 md:block">
+              {navigation.map(({ id, label }) => (
+                <li key={id}>
+                  <a className="footer-link inline-block py-2 md:py-1" href={`#${id}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      if (id) scrollToId(id);
+                      else scrollToTop();
+                    }}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="md:col-span-2 lg:col-span-1">
+            <h2 className="footer-heading">Ituzaingó, Buenos Aires</h2>
+            <div className="overflow-hidden rounded-2xl bg-white/10" ref={mapMountRef}>
               {loadMap ? (
                 <iframe
                   src="https://maps.google.com/maps?q=Aguaribay%202678,%20B1714BYV%20Ituzaing%C3%B3,%20Provincia%20de%20Buenos%20Aires&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -220,7 +158,7 @@ const Footer = () => {
                   allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  className="shadow-sm border border-white/15"
+                  className="block"
                   title="Mapa de ubicación en Ituzaingó"
                 />
               ) : (
@@ -234,28 +172,32 @@ const Footer = () => {
                 </button>
               )}
             </div>
+            <a className="footer-link mt-3 inline-block text-sm underline underline-offset-4"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Aguaribay%202678%2C%20Ituzaing%C3%B3%2C%20Buenos%20Aires"
+              target="_blank" rel="noopener noreferrer">
+              Abrir en Google Maps
+            </a>
           </div>
-
         </div>
 
-        {/* Copyright */}
-        <div className="border-t border-white/15 mt-12 pt-8 text-center">
-          <p className="text-white/80 text-[15px] font-sans">
-            © {new Date().getFullYear()} Linel. Todos los derechos reservados.|<a href="https://linel.com.ar" target="_blank" rel="bank">Linel.com.ar</a>
-
-
-          </p>
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-6 pb-24 text-center text-sm text-white/80 lg:flex-row lg:px-14 lg:pb-8">
+          <p>© {new Date().getFullYear()} Linel. Todos los derechos reservados.</p>
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            <a href="/politica-de-privacidad.html" target="_blank" rel="noopener noreferrer" className="footer-link">Política de privacidad</a>
+            <a href="https://linel.com.ar" target="_blank" rel="noopener noreferrer" className="footer-link">Linel.com.ar</a>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
       {/* Scroll to Top */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-8 left-8 z-50 w-12 h-12 rounded-full flex items-center justify-center bg-black text-white shadow-lg transition-all duration-300 hover:bg-gray-800 ${showScrollTop
+        className={`fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full flex items-center justify-center bg-chocolate/15 text-chocolate ring-1 ring-white/30 shadow-sm hover:bg-chocolate/30 focus-visible:bg-chocolate/30 ${showScrollTop
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-2 pointer-events-none"
           }`}
-        aria-label="Scroll to top"
+        tabIndex={showScrollTop ? 0 : -1}
+        aria-label="Volver al inicio"
       >
         <ChevronUp className="w-5 h-5" />
       </button>

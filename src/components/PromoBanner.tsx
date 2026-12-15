@@ -1,14 +1,18 @@
+import { whatsappLink } from "@/lib/whatsapp";
 import promoCake from "@/assets/promo-cake.webp";
+import damask from "@/assets/fondo-damasco.webp";
 import { motion } from "framer-motion";
 import { ElegantDivider } from "@/components/ui/ElegantDivider";
+import { ChevronRight } from "@/components/ui/BrandIcons";
 
 const PromoBanner = () => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-turquoise/20 to-lilac/60 py-24 md:py-32">
+    <section className="relative overflow-hidden bg-[#f4d3d4] bg-cover bg-center py-12 md:py-16"
+      style={{ backgroundImage: `linear-gradient(rgba(255, 248, 245, 0.55), rgba(255, 248, 245, 0.55)), url("${damask}")` }}>
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          className="bg-white border border-transparent rounded-[3rem] p-8 md:p-16 shadow-xl"
+          className="pastry-card bg-white border border-transparent p-8 md:p-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -16,8 +20,8 @@ const PromoBanner = () => {
         >
           <div className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
             <div className="flex-1 text-center md:text-left">
-              <span className="text-chocolate/60 text-xs font-semibold tracking-[0.3em] uppercase font-sans">Tu fecha se viene</span>
-              <h2 className="font-serif text-4xl md:text-5xl text-chocolate mt-4 leading-tight">
+              <span className="section-kicker">Tu fecha se viene</span>
+              <h2 className="section-title mt-3">
                 ¿Ya tenés la torta?
               </h2>
               <div className="flex justify-center md:justify-start">
@@ -27,12 +31,12 @@ const PromoBanner = () => {
                 Los pedidos se confirman con anticipación. Si tenés un festejo en puerta, no esperes, ¡escribime ahora y reservo tu fecha!
               </p>
               <a
-                href="https://wa.me/5491125419191"
+                href={whatsappLink("¿Tenés disponibilidad para mi fecha?")}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block mt-8 px-10 py-4 bg-primary text-white text-base font-bold tracking-wide rounded hover:bg-chocolate transition-colors duration-300"
+                className="inline-flex items-center gap-2 mt-8 px-10 py-4 bg-primary text-white text-base font-bold tracking-wide rounded hover:bg-chocolate transition-colors duration-300"
               >
-                Escribime ahora
+                Escribime ahora <ChevronRight className="h-4 w-4 shrink-0" />
               </a>
             </div>
 
@@ -44,7 +48,7 @@ const PromoBanner = () => {
                 loading="lazy"
                 width={800}
                 height={800}
-                className="relative rounded-3xl shadow-xl w-full object-cover aspect-[4/3] border-[6px] border-white"
+                className="pastry-shadow relative rounded-2xl w-full object-cover aspect-[4/3] border-[6px] border-white"
               />
             </div>
           </div>

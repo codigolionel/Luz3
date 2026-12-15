@@ -38,9 +38,9 @@ const FAQSection = () => {
 
       <div className="container mx-auto px-6 max-w-4xl relative z-10">
         <div className="text-center mb-12 md:mb-20">
-          <span className="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Información Importante</span>
+          <span className="section-kicker">Información Importante</span>
           <motion.h2
-            className="font-serif text-4xl md:text-5xl text-chocolate mt-4"
+            className="section-title mt-3"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -57,7 +57,7 @@ const FAQSection = () => {
             return (
               <motion.div
                 key={i}
-                className="faq-item border-b border-border/50 bg-white/50 backdrop-blur-sm rounded-lg hover:bg-white transition-colors"
+                className="faq-item pastry-shadow bg-white/80 rounded-2xl hover:bg-white transition-colors"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}

@@ -1,15 +1,8 @@
-interface WhatsAppButtonProps {
-  number: string;
-  text?: string;
-}
-
-const WhatsAppButton = ({ number, text }: WhatsAppButtonProps) => {
-  const encodedText = text ? `?text=${encodeURIComponent(text)}` : "";
-  const whatsappUrl = `https://wa.me/${number}${encodedText}`;
-
+import { whatsappLink } from "@/lib/whatsapp";
+const WhatsAppButton = () => {
   return (
     <a
-      href={whatsappUrl}
+      href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
       className="whatsapp-float fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-lg hover:scale-110 hover:shadow-xl transition-all duration-300"

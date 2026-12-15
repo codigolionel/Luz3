@@ -9,19 +9,19 @@ const features = [
     title: "Ingredientes frescos, sin conservantes",
     description: "Productos de calidad, seleccionados para que cada bocado sea rico y natural.",
     image: flavorVanilla,
-    bgClass: "bg-turquoise/30"
+    bgClass: "bg-[#f38b66]"
   },
   {
     title: "Diseño personalizado para cada ocasión",
     description: "Desde cumpleaños hasta baby showers, cada torta es única.",
     image: flavorChoco,
-    bgClass: "bg-lilac"
+    bgClass: "bg-[#f8b2cc]"
   },
   {
     title: "Elaboración artesanal y profesionalismo",
     description: "Hecho a mano con dedicación, como en una pastelería de barrio de toda la vida.",
     image: flavorRedvelvet,
-    bgClass: "bg-lilac/60"
+    bgClass: "bg-[#7eb6ab]"
   },
 ];
 
@@ -31,7 +31,7 @@ const FlavorsSection = () => {
       <div className="container mx-auto px-4 md:px-6 max-w-6xl">
         <div className="text-center mb-16 md:mb-20">
           <motion.h2
-            className="font-serif text-4xl md:text-[2.75rem] text-chocolate mb-5"
+            className="section-title mb-4"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -48,25 +48,22 @@ const FlavorsSection = () => {
           {features.map((feature, i) => (
             <motion.div
               key={i}
-              className={`${feature.bgClass} h-full relative overflow-hidden flex flex-col group`}
+              className={`${feature.bgClass} pastry-card h-full relative overflow-hidden flex flex-col group bg-gradient-to-br from-white/15 to-transparent`}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: i * 0.12 }}
             >
-              <div className="p-8 md:p-10 z-10 relative">
-                <div
-                  className="text-chocolate text-[25px] lg:text-xl font-semibold font-sans mb-4"
-                >
+              <div className="px-6 py-8 md:px-4 lg:px-6 xl:px-7">
+                <h3 className="font-serif text-[1.625rem] md:text-[1.3125rem] lg:text-2xl xl:text-[1.625rem] font-black leading-[1.15] tracking-tight text-balance text-chocolate">
                   {feature.title}
-                </div>
-                <p className="font-sans text-lg lg:text-base text-chocolate/90 leading-relaxed mb-8">
+                </h3>
+                <p className="mt-4 font-sans text-base font-normal leading-relaxed text-pretty text-chocolate">
                   {feature.description}
                 </p>
-
               </div>
 
-              <div className="relative mt-auto w-full h-64 md:h-72 shrink-0 overflow-hidden">
+              <div className="pastry-panel relative mt-auto w-full h-64 md:h-72 shrink-0 overflow-hidden rounded-t-[1.25rem]">
                 <img data-photo="pastry"
                   src={feature.image}
                   alt={feature.title}
@@ -77,7 +74,7 @@ const FlavorsSection = () => {
             </motion.div>
           ))}
         </div>
-        <OrderCTA>Elegí tu torta por WhatsApp</OrderCTA>
+        <OrderCTA question="¿Qué sabores de torta tenés?">Elegí tu torta por WhatsApp</OrderCTA>
       </div>
     </section>
   );

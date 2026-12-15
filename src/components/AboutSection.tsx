@@ -1,6 +1,5 @@
 import OrderCTA from "@/components/OrderCTA";
-import aboutImg from "@/assets/about-us.webp";
-import logo from "@/assets/logo.webp";
+import logo from "@/assets/logo-nuevo.webp";
 import { motion } from "framer-motion";
 import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
@@ -13,29 +12,24 @@ const AboutSection = () => {
       <div className="container mx-auto px-6 lg:px-12 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-16 lg:gap-24">
           <motion.div
-            className="lg:w-1/2 relative"
+            className="w-full lg:w-1/2 relative"
             initial={{ opacity: 0, scale: 0.96 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.65, ease: "easeOut" }}
           >
-            <div className="relative overflow-hidden rounded-2xl bg-white p-2 shadow-2xl border-8 border-white">
-              <img
-                src={aboutImg}
-                alt="Nuestra pastelera creando una torta"
-                loading="lazy"
-                width={800}
-                height={1000}
-                className="w-full aspect-[3/4] object-cover rounded-xl"
-              />
+            <div className="pastry-card relative overflow-hidden bg-white p-2 border-8 border-white">
+              <div className="flex w-full aspect-[3/4] items-center justify-center rounded-xl bg-gradient-to-br from-[#f5dce6] via-[#f0e2ed] to-[#d7eeee] px-8 text-center font-sans text-base leading-relaxed text-chocolate/80">
+                Foto de Romina pendiente de envío
+              </div>
             </div>
           </motion.div>
 
           <div className="lg:w-1/2 text-center lg:text-left mt-10 lg:mt-0">
-            <span className="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Quién soy</span>
+            <span className="section-kicker">Quién soy</span>
 
             <motion.h2
-              className="font-serif text-4xl md:text-5xl text-chocolate mt-12 leading-tight"
+              className="section-title mt-3"
               initial={{ opacity: 0, x: -40 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, amount: 0.2 }}
@@ -58,9 +52,10 @@ const AboutSection = () => {
               Desde el diseño hasta el último detalle, le pongo el mismo cuidado y amor a cada pedido, sea un cumpleaños, una boda o cualquier festejo que valga la pena recordar.
             </motion.p>
             <p className="mt-4"></p>
-            <p className="text-chocolate text-sm font-medium mt-24  text-center">
-              Romina Brito - Creadora de tortas y dulces personalizados
-            </p>
+            <div className="mt-24 text-center text-chocolate">
+              <p className="font-serif text-2xl font-bold md:text-3xl">Romina Brito</p>
+              <p className="mt-2 font-sans text-xs font-semibold uppercase tracking-[0.12em]">Creadora de tortas y dulces personalizados</p>
+            </div>
             <div className="mt-4 flex justify-center">
               <img
                 src={logo}
@@ -71,10 +66,11 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
-        <OrderCTA>Contame qué querés festejar</OrderCTA>
+        <OrderCTA question="¿Me ayudás a armar mi pedido?">Contame qué querés festejar</OrderCTA>
       </div >
     </section >
   );
 };
 
 export default AboutSection;
+

@@ -1,10 +1,15 @@
+import { reservationLink, whatsappLink } from "@/lib/whatsapp";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "@/components/ui/BrandIcons";
+import { X, ChevronRight, Checkmark } from "@/components/ui/BrandIcons";
 import ProductCard from "@/components/sections/ProductCard";
 import { useProducts } from "@/hooks/useProducts";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import type { Product } from "@/data/types";
+import { getCategoryButtonColors } from "@/data/categoryColors";
+
+import { previews } from "@/data/categoryPreviews";
+import "./CatalogFilters.css";
 
 const ALL_LABEL = "Todos";
 const HIDDEN_CATEGORIES = new Set(["Oreos Bañadas"]);
@@ -131,11 +136,11 @@ const ProductsSection = () => {
 
       <div className="container relative z-10 mx-auto px-6">
         {/* ── Section Header ── */}
-        <div ref={headerRef} className="mb-16 md:mb-20 text-center">
-          <span className="font-sans text-base font-semibold uppercase tracking-[0.3em] text-gold">
+        <div ref={headerRef} className="mb-8 md:mb-10 text-center">
+          <span className="section-kicker">
             Catálogo
           </span>
-          <h2 className="mt-4 font-serif text-4xl text-chocolate md:text-5xl lg:text-6xl">
+          <h2 className="section-title mt-3">
             Nuestros Productos
           </h2>
 
@@ -149,64 +154,47 @@ const ProductsSection = () => {
         </div>
 
         {/* ── Category Filters ── */}
-        <div ref={filtersRef} className="mb-14 flex justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full bg-white/70 px-2 py-2 shadow-sm ring-1 ring-black/[0.06] backdrop-blur-sm">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <motion.button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  aria-pressed={isActive}
-                  whileHover={{ y: -1 }}
-                  whileTap={{ scale: 0.98 }}
-                  className={`relative rounded-full px-5 py-2.5 font-sans text-sm font-bold tracking-wide transition-colors md:text-xs ${isActive
-                    ? "bg-chocolate text-white shadow-md shadow-chocolate/20"
-                    : "text-chocolate/70 hover:text-chocolate"
-                    }`}
-                >
-                  {cat}
-
-                  {isActive && (
-                    <motion.span
-                      layoutId="activeCategoryPill"
-                      className="pointer-events-none absolute inset-0 -z-10 rounded-full"
-                      transition={{ type: "spring", stiffness: 520, damping: 42 }}
-                    />
+        <p id="catalog-instructions" className="mb-4 text-center text-base font-bold text-chocolate text-balance md:text-lg">
+          Elegí una categoría para ver los productos
+        </p>
+        <div ref={filtersRef} className="catalog-filters" role="group" aria-labelledby="catalog-instructions">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              aria-pressed={activeCategory === cat}
+              aria-controls="catalog-results"
+              onClick={() => setActiveCategory(cat)}
+            >
+              <span className="relative" aria-hidden="true">
+                <span className="catalog-preview">
+                  {cat === ALL_LABEL ? (
+                    Object.values(previews).map((src) => <img key={src} src={src} alt="" loading="lazy" />)
+                  ) : (
+                    <img src={previews[cat] ?? allProducts.find((p) => p.category === cat)?.image} alt="" loading="lazy" />
                   )}
-                </motion.button>
-              );
-            })}
-          </div>
+                </span>
+                {activeCategory === cat && (
+                  <Checkmark className="absolute -right-1 -top-1 h-5 w-5 rounded-full bg-primary p-1 text-white ring-2 ring-white md:h-6 md:w-6" />
+                )}
+              </span>
+              {cat}
+            </button>
+          ))}
         </div>
 
-        {/* ── Product count ── */}
-        <div className="mb-8 text-center">
-          <motion.p
-            key={activeCategory}
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-sans text-sm font-normal tracking-normal text-foreground/80"
-          >
-            Mostrando{" "}
-            <span className="font-medium text-chocolate">
-              {filteredProducts.length}
-            </span>{" "}
-            {filteredProducts.length === 1 ? "producto" : "productos"}
-            {activeCategory !== ALL_LABEL && (
-              <>
-                {" "}
-                en{" "}
-                <span className="font-medium text-rose">
-                  {activeCategory}
-                </span>
-              </>
-            )}
-          </motion.p>
+        <div className="mt-9 mb-6 flex items-baseline justify-between gap-3 md:mt-12 md:mb-8" aria-live="polite" aria-atomic="true">
+          <h3 className="font-serif text-2xl md:text-4xl text-chocolate">
+            {activeCategory === ALL_LABEL ? "Todos los productos" : activeCategory}
+          </h3>
+          <span className="shrink-0 font-sans text-sm md:text-base font-semibold text-chocolate/80">
+            {filteredProducts.length} {filteredProducts.length === 1 ? "producto" : "productos"}
+          </span>
         </div>
 
         {/* ── Product Grid ── */}
         <motion.div
+          id="catalog-results"
           className="grid grid-cols-1 gap-4 sm:gap-8 lg:gap-12 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
@@ -279,15 +267,13 @@ const ProductsSection = () => {
 
                     <div className="mt-8">
                       <a
-                        href={`https://wa.me/5491125419191?text=${encodeURIComponent(
-                          `Hola, quiero hacer una reserva.\n\nProducto: ${activeProduct.title}\n\nQuisiera consultar disponibilidad y coordinar el pedido.`
-                        )}`}
+                        href={reservationLink(activeProduct.title)}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-full bg-white border border-rose px-7 py-3 font-sans text-base font-bold uppercase tracking-[0.18em] text-rose shadow-sm transition-colors hover:bg-rose hover:text-white"
+                        className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-base font-semibold text-chocolate transition-colors lg:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${getCategoryButtonColors(activeProduct.category)}`}
                         onClick={closeActiveProduct}
                       >
-                        Reserva ya
+                        Reservá ya <ChevronRight className="h-4 w-4 shrink-0" />
                       </a>
                     </div>
                   </div>
@@ -309,12 +295,12 @@ const ProductsSection = () => {
             ¿No encontrás lo que buscás?
           </p>
           <a
-            href="https://wa.me/5491125419191"
+            href={whatsappLink("¿Te puedo contar mi idea?")}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-all duration-300 hover:bg-chocolate hover:shadow-rose/20"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-all duration-300 hover:bg-chocolate hover:shadow-rose/20"
           >
-            Contame tu idea y lo armamos.
+            Contame tu idea y lo armamos. <ChevronRight className="h-4 w-4 shrink-0" />
           </a>
         </motion.div>
       </div>

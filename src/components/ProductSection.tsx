@@ -1,6 +1,7 @@
+import { whatsappLink } from "@/lib/whatsapp";
 import OrderCTA from "@/components/OrderCTA";
 import { useState, useEffect, useCallback } from "react";
-import { X, ChevronLeft, ChevronRight } from "@/components/ui/BrandIcons";
+import { X, ChevronLeft, ChevronRight, ArrowThinRight } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 import cakeClassic from "@/assets/hero-cakes1.webp";
 import cupcake from "@/assets/gallery-cupcakes1.webp";
@@ -11,6 +12,7 @@ import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 type ProductShowcase = {
   title: string;
+  inquiry: string;
   description: string;
   image: string;
   color: string;
@@ -20,13 +22,15 @@ type ProductShowcase = {
 const products: ProductShowcase[] = [
   {
     title: "Torta",
+    inquiry: "¿Me pasás precios de tortas?",
     description:
       "Capas suaves y rellenos caseros preparados a mano, con decoraciones delicadas y ese toque artesanal de pastelería de barrio.",
     image: cakeClassic,
-    color: "bg-turquoise",
+    color: "bg-[#f38b66]",
   },
   {
     title: "Cupcake",
+    inquiry: "¿Me pasás precios de cupcakes?",
     description:
       "Pequeños bocados esponjosos con toppings cremosos y detalles únicos, ideales para compartir momentos dulces y especiales.",
     image: cupcake,
@@ -34,24 +38,27 @@ const products: ProductShowcase[] = [
   },
   {
     title: "Cake pop",
+    inquiry: "¿Me pasás precios de cake pops?",
     description:
       "Bizcochuelo húmedo cubierto en chocolate y decorado a mano, combinando sabor casero y presentación divertida.",
     image: cakePop,
-    color: "bg-lilac/70",
+    color: "bg-[#f8b2cc]",
   },
   {
     title: "Oreo",
+    inquiry: "¿Me pasás precios de Oreos bañadas?",
     description:
       "Galletitas bañadas en chocolate con terminaciones artesanales y diseños dulces que hacen cada pieza distinta y especial.",
     image: oreo,
-    color: "bg-turquoise/30",
+    color: "bg-[#9fb64a]",
   },
   {
     title: "Ice pop",
+    inquiry: "¿Me pasás precios de ice pops?",
     description:
       "Paletas heladas artesanales con sabores frescos, colores suaves y una presentación pensada para disfrutar algo rico y simple.",
     image: icePop,
-    color: "bg-lilac/60",
+    color: "bg-[#7eb6ab]",
   },
 ];
 
@@ -84,9 +91,9 @@ const ProductSection = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16 md:mb-20">
-          <span className="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Nuestras especialidades</span>
+          <span className="section-kicker">Nuestras especialidades</span>
           <motion.h2
-            className="font-serif text-4xl md:text-5xl text-chocolate mt-4"
+            className="section-title mt-3"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -97,7 +104,7 @@ const ProductSection = () => {
           <ElegantDivider />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-4 lg:gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-7 gap-x-4">
           {products.map((p, i) => (
             <motion.div
               key={p.title}
@@ -108,7 +115,7 @@ const ProductSection = () => {
               transition={{ duration: 0.6, ease: "easeOut", delay: i * 0.08 }}
             >
               <div
-                className="relative w-full h-full overflow-hidden rounded-none bg-white ring-1 ring-black/5 cursor-pointer"
+                className="pastry-card pastry-lift relative w-full h-full overflow-hidden bg-white cursor-pointer"
                 onClick={() => setLightboxIndex(i)}
               >
                 <div className="flex h-full flex-col">
@@ -122,26 +129,26 @@ const ProductSection = () => {
                     />
                   </div>
 
-                  {/* Bottom solid block */}
-                  <div className={`${p.color} flex-1 px-8 pt-8 pb-7 text-chocolate`}>
+                  <div className={`${p.color} pastry-panel collection-details relative -mt-5 flex-1 rounded-t-[1.25rem] px-6 py-7 text-chocolate lg:px-4 xl:px-6`}>
                     {p.subtitle ? (
                       <span className="block font-sans text-sm md:text-base font-semibold tracking-[0.18em] uppercase text-chocolate/90">
                         {p.subtitle}
                       </span>
                     ) : null}
 
-                    <h3 className={`${p.subtitle ? "mt-6" : "mt-0"} font-sans text-[38px] leading-[1.05] tracking-tight text-chocolate`}>
+                    <h3 className={`${p.subtitle ? "mt-6" : "mt-0"} font-sans text-[clamp(1.625rem,18cqw,2.375rem)] leading-[1.05] tracking-tight text-chocolate`}>
                       {p.title}
                     </h3>
 
                     <a
-                      href="https://wa.me/5491125419191"
+                      href={whatsappLink(p.inquiry)}
                       target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 inline-block font-sans text-[11px] font-bold tracking-[0.16em] uppercase text-chocolate/90 border-b-2 border-chocolate/70 pb-1 hover:border-chocolate transition-colors"
+                      rel="noopener noreferrer"
+                      aria-label={`Consultar por ${p.title} en WhatsApp`}
+                      className="mt-6 inline-flex items-center gap-2 font-sans text-sm font-bold text-chocolate border-b-2 border-chocolate/70 pb-1 hover:border-chocolate transition-colors"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      Consultar por WhatsApp
+                      Consultar por {p.title}<ArrowThinRight className="h-4 w-4 -rotate-45" />
                     </a>
 
                     <p className="mt-5 font-sans text-lg md:text-base leading-relaxed text-chocolate/90">
@@ -153,7 +160,7 @@ const ProductSection = () => {
             </motion.div>
           ))}
         </div>
-        <OrderCTA>Pedí tus dulces por WhatsApp</OrderCTA>
+        <OrderCTA question="¿Qué dulces puedo pedir?">Pedí tus dulces por WhatsApp</OrderCTA>
       </div>
 
       {/* Lightbox */}

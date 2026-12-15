@@ -1,10 +1,12 @@
+import { whatsappLink } from "@/lib/whatsapp";
 import { useEffect, useRef, useState } from "react";
 import type { MouseEvent } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Instagram, Facebook } from "lucide-react";
 import { FineMenu, X, ChevronDown, ChevronRight } from "@/components/ui/BrandIcons";
 import { scrollToTarget } from "@/lib/smoothScroll";
-import logo from "@/assets/logo.webp";
+import logo from "@/assets/logo-nuevo.webp";
+import heroLogo from "@/assets/logo-blanco.webp";
 
 type NavLink = {
   label: string;
@@ -102,7 +104,10 @@ const Header = () => {
       <header className="site-header sticky top-0 z-50" data-scrolled={scrolled}>
         <div className="container mx-auto flex h-20 items-center justify-between gap-4 px-6">
           <a href="#" onClick={(event) => navigate(event, "#")} aria-label="Ir al inicio" className="shrink-0">
-            <img src={logo} alt="Luz de Rosa" className="h-[72px] w-auto object-contain" />
+            <span className="site-header-logo relative block h-[72px] w-[72px]">
+              <img src={logo} alt="Luz de Rosa" className="h-full w-full object-contain" />
+              <img src={heroLogo} alt="" aria-hidden="true" className="site-header-logo-hero absolute inset-0 h-full w-full object-contain" />
+            </span>
           </a>
           <nav aria-label="Navegación principal" className="hidden items-center gap-1 lg:flex xl:gap-3">
             {navLinks.map((link) => link.subLinks ? (
@@ -116,14 +121,19 @@ const Header = () => {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: reducedMotion ? 0 : 6, pointerEvents: "none" }}
                   transition={{ duration: reducedMotion ? 0 : 0.75, ease: [0.22, 0.65, 0.3, 1] }}
-                  id="desktop-products" className="absolute left-0 top-full mt-3 w-56 rounded-2xl bg-white p-2 shadow-xl shadow-chocolate/10 ring-1 ring-violet/10">
-                  {link.subLinks.map((sub) => <a key={sub.href} href={sub.href} onClick={(event) => navigate(event, sub.href)} className="nav-label block rounded-xl px-4 py-3 text-base hover:bg-cream">{sub.label}</a>)}
+                  id="desktop-products" className="absolute left-0 top-full w-full pt-1">
+                  {link.subLinks.map((sub) => (
+                    <a key={sub.href} href={sub.href} onClick={(event) => navigate(event, sub.href)}
+                      className="nav-label block whitespace-nowrap py-2 pl-4 text-left text-base">
+                      {sub.label}
+                    </a>
+                  ))}
                 </motion.div>}
                 </AnimatePresence>
               </div>
             ) : <a key={link.href} href={link.href} onClick={(event) => navigate(event, link.href)} className="nav-link">{link.label}</a>)}
           </nav>
-          <a href="https://wa.me/5491125419191" target="_blank" rel="noopener noreferrer" className="order-cta hidden shrink-0 lg:inline-flex">Pedí tu torta<ChevronRight className="h-4 w-4" /></a>
+          <a href={whatsappLink("¿Cómo puedo pedir una torta?")} target="_blank" rel="noopener noreferrer" className="order-cta hidden shrink-0 lg:inline-flex">Pedí tu torta<ChevronRight className="h-4 w-4" /></a>
           <button ref={triggerRef} type="button" className="flex h-12 w-12 items-center justify-center rounded-xl bg-transparent text-chocolate hover:text-violet lg:hidden" aria-label="Abrir menú" aria-expanded={mobileOpen} aria-controls="mobile-menu" onClick={() => setMobileOpen(true)}><FineMenu className="h-4 w-6" preserveAspectRatio="none" /></button>
         </div>
       </header>
@@ -139,7 +149,7 @@ const Header = () => {
               {link.subLinks && <div className="mt-4 flex flex-wrap gap-2">{link.subLinks.map((sub) => <a key={sub.href} href={sub.href} onClick={(event) => navigate(event, sub.href)} className="nav-label rounded-xl bg-white px-4 py-2 text-base hover:bg-lilac">{sub.label}</a>)}</div>}
             </div>)}
           </nav>
-          <a href="https://wa.me/5491125419191" target="_blank" rel="noopener noreferrer" className="order-cta mt-auto" onClick={() => setMobileOpen(false)}>Pedí tu torta por WhatsApp<ChevronRight className="h-4 w-4 shrink-0" /></a>
+          <a href={whatsappLink("¿Cómo puedo pedir una torta?")} target="_blank" rel="noopener noreferrer" className="order-cta mt-auto" onClick={() => setMobileOpen(false)}>Pedí tu torta por WhatsApp<ChevronRight className="h-4 w-4 shrink-0" /></a>
           <div className="mt-6 flex justify-center gap-4">
             <a href="https://www.instagram.com/luz_de_rosa_pasteleria" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-chocolate hover:text-rose"><Instagram className="h-5 w-5" /></a>
             <a href="https://www.facebook.com/luz.de.rosa.2025" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-chocolate hover:text-rose"><Facebook className="h-5 w-5" /></a>
@@ -151,3 +161,4 @@ const Header = () => {
   );
 };
 export default Header;
+

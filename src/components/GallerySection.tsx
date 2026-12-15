@@ -53,7 +53,7 @@ const GallerySection = () => {
   }, [lightboxIndex, prev, next]);
 
   return (
-    <section id="gallery" className="pt-16 pb-24 md:pt-20 md:pb-32 bg-white text-chocolate relative overflow-hidden">
+    <section id="gallery" className="pt-16 pb-14 md:pt-20 md:pb-20 bg-white text-chocolate relative overflow-hidden">
       {/* Background image (parallax-like fixed on md+) */}
       <div
         className="gallery-atmosphere pointer-events-none absolute inset-0 bg-cover bg-center"
@@ -70,7 +70,7 @@ const GallerySection = () => {
       <div className="container mx-auto px-6 lg:px-12 relative">
         <div className="text-center mb-16 md:mb-20 relative z-10">
           <motion.h2
-            className="font-serif text-4xl md:text-5xl text-chocolate mt-4"
+            className="section-title"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -85,14 +85,14 @@ const GallerySection = () => {
           {images.map((img, i) => (
             <motion.div
               key={i}
-              className={`relative rounded-none overflow-hidden group cursor-pointer aspect-[3/4] bg-white/10 ${img.className ?? ""}`}
+              className={`pastry-shadow pastry-lift relative rounded-xl md:rounded-[1.25rem] overflow-hidden group cursor-pointer aspect-[3/4] bg-white/10 ${img.className ?? ""}`}
               onClick={() => setLightboxIndex(i)}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: i * 0.12 }}
             >
-              <div className="absolute inset-2 border border-white/40 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+              <div className="absolute inset-2 rounded-md md:rounded-xl border border-white/40 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <img data-photo="pastry"
                 src={img.src}
                 alt={img.alt}

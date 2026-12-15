@@ -1,4 +1,3 @@
-import { ElegantDivider } from "@/components/ui/ElegantDivider";
 import { Star, MessageCircle } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 
@@ -37,34 +36,18 @@ const testimonials = [
 
 const CommunitySection = () => {
   return (
-    <section className="py-24 md:py-32 relative overflow-hidden bg-gradient-to-br from-cream via-white to-rose-light/20">
+    <section aria-labelledby="reviews-title" className="pt-20 pb-24 md:pt-28 md:pb-32 relative overflow-hidden bg-gradient-to-br from-cream via-white to-rose-light/20">
       <div className="container mx-auto px-6 relative z-10">
 
         {/* Title */}
-        <div className="text-center mb-16 md:mb-20">
-          <span className="text-gold text-xs font-semibold tracking-[0.3em] uppercase font-sans">Lo que dicen mis clientes</span>
-          <motion.h2
-            className="font-serif text-4xl md:text-5xl text-chocolate mt-4"
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
+        <div className="mb-9 md:mb-12 text-center">
+          <span className="font-sans text-[0.8125rem] font-extrabold tracking-[0.14em] uppercase text-[#973859]">Lo que dicen mis clientes</span>
+          <h2 id="reviews-title" className="mt-3 font-serif text-[clamp(2rem,4.2vw,3.75rem)] font-black leading-[1.1] text-balance text-chocolate">
             Las mejores palabras son las de ellos
-          </motion.h2>
-          <div className="flex justify-center mt-6">
-            <ElegantDivider />
-          </div>
-
-          <motion.p
-            className="text-chocolate/70 font-sans font-light mt-6 leading-relaxed max-w-2xl mx-auto text-lg"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-          >
-            Nada me da más satisfacción que ver la cara de felicidad cuando reciben su pedido.
-          </motion.p>
+          </h2>
+          <p className="mt-4 font-sans text-base md:text-lg font-normal italic leading-relaxed text-chocolate/80 text-pretty">
+            “Nada me da más satisfacción que ver la cara de felicidad cuando reciben su pedido.”
+          </p>
         </div>
 
         {/* Testimonials */}
@@ -76,7 +59,7 @@ const CommunitySection = () => {
           transition={{ duration: 0.6, ease: "easeOut" }}
         >
           {testimonials.map((t, i) => (
-            <div key={i} className="bg-white p-8 md:p-10 rounded-3xl shadow-sm ring-1 ring-black/5 hover:shadow-xl hover:-translate-y-1 hover:shadow-rose/10 transition-all duration-300 relative group">
+            <div key={i} className="pastry-card bg-white p-8 md:p-10 relative group">
               <div className="absolute top-0 right-0 p-8 text-rose-light/30 group-hover:text-rose/20 transition-colors">
                 <MessageCircle width="40" height="40" />
               </div>
