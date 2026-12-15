@@ -1,5 +1,5 @@
 import videoBg from "@/assets/video-bg.jpg";
-import { Play } from "lucide-react";
+import { Play } from "@/components/ui/BrandIcons";
 import { useEffect, useRef, useState } from "react";
 
 const VideoSection = () => {

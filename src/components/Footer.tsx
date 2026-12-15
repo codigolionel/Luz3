@@ -1,5 +1,7 @@
+import { scrollToTarget } from "@/lib/smoothScroll";
 import { useEffect, useRef, useState } from "react";
-import { Instagram, Facebook, ChevronUp } from "lucide-react";
+import { Instagram, Facebook } from "lucide-react";
+import { ChevronUp } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 
 const Footer = () => {
@@ -48,17 +50,17 @@ const Footer = () => {
   }, [loadMap]);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToTarget(0);
   };
 
   const scrollToId = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    scrollToTarget(el);
   };
 
   return (
-    <footer className="bg-gradient-to-r from-[#F8B2CC] to-[#F28B66] text-white relative">
+    <footer className="bg-chocolate text-white relative">
       <motion.div
         className="container mx-auto px-6 md:px-8 py-20 max-w-7xl"
         initial={{ opacity: 0, y: 20 }}

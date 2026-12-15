@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { X, ChevronLeft, ChevronRight } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
@@ -53,24 +53,24 @@ const GallerySection = () => {
   }, [lightboxIndex, prev, next]);
 
   return (
-    <section id="gallery" className="pt-16 pb-24 md:pt-20 md:pb-32 bg-white text-primary-foreground relative overflow-hidden">
+    <section id="gallery" className="pt-16 pb-24 md:pt-20 md:pb-32 bg-white text-chocolate relative overflow-hidden">
       {/* Background image (parallax-like fixed on md+) */}
       <div
-        className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-65 saturate-[1.25] contrast-[1.1] will-change-transform"
+        className="gallery-atmosphere pointer-events-none absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url(${galBack})` }}
         aria-hidden="true"
       />
 
       {/* Darken for contrast */}
       <div
-        className="pointer-events-none absolute inset-0 bg-black/65"
+        className="gallery-wash pointer-events-none absolute inset-0"
         aria-hidden="true"
       />
 
       <div className="container mx-auto px-6 lg:px-12 relative">
         <div className="text-center mb-16 md:mb-20 relative z-10">
           <motion.h2
-            className="font-serif text-4xl md:text-5xl text-white mt-4"
+            className="font-serif text-4xl md:text-5xl text-chocolate mt-4"
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
@@ -93,13 +93,13 @@ const GallerySection = () => {
               transition={{ duration: 0.6, ease: "easeOut", delay: i * 0.12 }}
             >
               <div className="absolute inset-2 border border-white/40 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              <img
+              <img data-photo="pastry"
                 src={img.src}
                 alt={img.alt}
                 loading="lazy"
-                className={`w-full h-full ${img.fit === "cover" ? "object-cover" : "object-contain"} group-hover:scale-[1.02] transition-transform duration-700 filter brightness-95 group-hover:brightness-100`}
+                className={`w-full h-full ${img.fit === "cover" ? "object-cover" : "object-contain"} group-hover:scale-[1.02] transition-transform duration-700`}
               />
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="pointer-events-none absolute inset-0 bg-chocolate/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </motion.div>
           ))}
         </div>
@@ -109,7 +109,7 @@ const GallerySection = () => {
             href="https://www.facebook.com/luz.de.rosa.2025"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-chocolate px-10 py-4 font-sans text-xs font-bold uppercase tracking-[0.2em] text-white shadow-lg shadow-chocolate/20 transition-colors hover:bg-rose hover:shadow-rose/20"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-colors hover:bg-chocolate hover:shadow-rose/20"
           >
             Ver mas Productos en Facebook
           </a>
@@ -137,7 +137,7 @@ const GallerySection = () => {
               <ChevronLeft className="w-10 h-10" strokeWidth={1} />
             </button>
 
-            <img
+            <img data-photo="pastry"
               src={images[lightboxIndex].src}
               alt={images[lightboxIndex].alt}
               className="max-h-[85vh] max-w-[90vw] object-contain shadow-2xl animate-in zoom-in-95 duration-300"

@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { X } from "lucide-react";
+import { X } from "@/components/ui/BrandIcons";
 import ProductCard from "@/components/sections/ProductCard";
 import { useProducts } from "@/hooks/useProducts";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -157,9 +157,10 @@ const ProductsSection = () => {
                 <motion.button
                   key={cat}
                   onClick={() => setActiveCategory(cat)}
+                  aria-pressed={isActive}
                   whileHover={{ y: -1 }}
                   whileTap={{ scale: 0.98 }}
-                  className={`relative rounded-full px-5 py-2.5 font-sans text-[11px] font-semibold uppercase tracking-[0.18em] transition-colors md:text-xs ${isActive
+                  className={`relative rounded-full px-5 py-2.5 font-sans text-sm font-bold tracking-wide transition-colors md:text-xs ${isActive
                     ? "bg-chocolate text-white shadow-md shadow-chocolate/20"
                     : "text-chocolate/70 hover:text-chocolate"
                     }`}
@@ -185,7 +186,7 @@ const ProductsSection = () => {
             key={activeCategory}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            className="font-sans text-xs font-light tracking-wider text-foreground/40"
+            className="font-sans text-sm font-normal tracking-normal text-foreground/80"
           >
             Mostrando{" "}
             <span className="font-medium text-chocolate">
@@ -206,7 +207,7 @@ const ProductsSection = () => {
 
         {/* ── Product Grid ── */}
         <motion.div
-          className="grid grid-cols-2 gap-4 sm:gap-8 lg:gap-12 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-4 sm:gap-8 lg:gap-12 sm:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product, index) => (
@@ -237,6 +238,7 @@ const ProductsSection = () => {
               />
 
               <motion.div
+                data-lenis-prevent
                 className="absolute inset-0 flex items-center justify-center p-4 sm:p-6"
                 initial={{ y: 12, opacity: 0, scale: 0.98 }}
                 animate={{ y: 0, opacity: 1, scale: 1 }}
@@ -254,7 +256,7 @@ const ProductsSection = () => {
                   </button>
 
                   <div className="relative h-[38vh] w-full bg-cream sm:h-[45vh] md:h-[85vh] md:w-1/2">
-                    <img
+                    <img data-photo="pastry"
                       src={activeProduct.image}
                       alt={activeProduct.title}
                       className="h-full w-full object-cover"
@@ -263,7 +265,7 @@ const ProductsSection = () => {
                   </div>
 
                   <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6 sm:p-7 md:w-1/2">
-                    <p className="inline-flex w-fit rounded-full bg-rose/10 px-3 py-1 font-sans text-[10px] font-semibold uppercase tracking-[0.16em] text-rose ring-1 ring-rose/15">
+                    <p className="inline-flex w-fit rounded-full bg-rose/10 px-3 py-1 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-rose ring-1 ring-rose/15">
                       {activeProduct.category}
                     </p>
 
@@ -282,7 +284,7 @@ const ProductsSection = () => {
                         )}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex w-full items-center justify-center rounded-full bg-white border border-rose px-7 py-3 font-sans text-[12px] font-bold uppercase tracking-[0.18em] text-rose shadow-sm transition-colors hover:bg-rose hover:text-white"
+                        className="inline-flex w-full items-center justify-center rounded-full bg-white border border-rose px-7 py-3 font-sans text-base font-bold uppercase tracking-[0.18em] text-rose shadow-sm transition-colors hover:bg-rose hover:text-white"
                         onClick={closeActiveProduct}
                       >
                         Reserva ya
@@ -310,7 +312,7 @@ const ProductsSection = () => {
             href="https://wa.me/5491125419191"
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-block rounded-full bg-chocolate px-10 py-4 font-sans text-xs font-bold uppercase tracking-[0.2em] text-white shadow-lg shadow-chocolate/20 transition-all duration-300 hover:bg-rose hover:shadow-rose/20"
+            className="mt-4 inline-block rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-all duration-300 hover:bg-chocolate hover:shadow-rose/20"
           >
             Contame tu idea y lo armamos.
           </a>

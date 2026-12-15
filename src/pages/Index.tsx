@@ -4,6 +4,7 @@ import AboutSection from "@/components/AboutSection";
 import ProductSection from "@/components/ProductSection";
 import MarqueeText from "@/components/MarqueeText";
 import ProductsSection from "@/components/sections/ProductsSection";
+import SweetTableBanner from "@/components/SweetTableBanner";
 import PromoBanner from "@/components/PromoBanner";
 import FlavorsSection from "@/components/FlavorsSection";
 import OffersSection from "@/components/OffersSection";
@@ -15,7 +16,7 @@ import Footer from "@/components/Footer";
 import logo from "@/assets/antefooter.webp";
 
 const Index = () => (
-  <div className="min-h-screen">
+  <div className="landing-shell min-h-screen">
     <Header />
 
     <main id="main-content">
@@ -24,6 +25,7 @@ const Index = () => (
       <OffersSection />
       <AboutSection />
       <FlavorsSection />
+      <SweetTableBanner />
       <ProductsSection />
       <PromoBanner />
       <GallerySection />

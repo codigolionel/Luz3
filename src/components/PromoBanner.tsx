@@ -4,12 +4,11 @@ import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 const PromoBanner = () => {
   return (
-    <section className="relative overflow-hidden bg-rose-light py-24 md:py-32">
-      <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'0.1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")' }} />
+    <section className="relative overflow-hidden bg-gradient-to-br from-turquoise/20 to-lilac/60 py-24 md:py-32">
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
-          className="bg-white/40 backdrop-blur-xl border border-white/60 rounded-[3rem] p-8 md:p-16 shadow-xl"
+          className="bg-white border border-transparent rounded-[3rem] p-8 md:p-16 shadow-xl"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
@@ -31,7 +30,7 @@ const PromoBanner = () => {
                 href="https://wa.me/5491125419191"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-block mt-8 px-10 py-4 bg-chocolate text-white text-xs uppercase font-semibold tracking-[0.2em] rounded hover:bg-gold transition-colors duration-300"
+                className="inline-block mt-8 px-10 py-4 bg-primary text-white text-base font-bold tracking-wide rounded hover:bg-chocolate transition-colors duration-300"
               >
                 Escribime ahora
               </a>
@@ -39,7 +38,7 @@ const PromoBanner = () => {
 
             <div className="flex-1 max-w-md relative">
               <div className="absolute inset-0 bg-gold/10 transform rotate-6 rounded-3xl" />
-              <img
+              <img data-photo="pastry"
                 src={promoCake}
                 alt="Torta de cumpleaños premium"
                 loading="lazy"

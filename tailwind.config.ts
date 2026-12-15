@@ -1,3 +1,5 @@
+import tailwindcssAnimate from "tailwindcss-animate";
+import typography from "@tailwindcss/typography";
 import type { Config } from "tailwindcss";
 
 export default {
@@ -14,10 +16,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        // Both are sans-serif families; keep Tailwind's `sans/serif` keys aligned
-        // with how the project uses them (body vs headings) to avoid confusion.
-        sans: ["Jost", "sans-serif"],
-        serif: ["Poppins", "sans-serif"],
+        sans: ["Nunito", "sans-serif"],
+        serif: ["Playfair Display", "Georgia", "serif"],
+        script: ["Dancing Script", "cursive"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -35,6 +36,10 @@ export default {
           light: "hsl(var(--chocolate-light))",
         },
         celeste: "hsl(var(--celeste))",
+        turquoise: "#4FC3C9",
+        violet: "#8E4FC9",
+        lilac: "#E3C9F5",
+        heart: "#EC3B7A",
         gold: "hsl(var(--gold))",
         primary: {
           DEFAULT: "hsl(var(--primary))",
@@ -96,5 +101,5 @@ export default {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [tailwindcssAnimate, typography],
 } satisfies Config;

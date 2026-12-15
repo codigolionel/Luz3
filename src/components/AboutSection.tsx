@@ -1,3 +1,4 @@
+import OrderCTA from "@/components/OrderCTA";
 import aboutImg from "@/assets/about-us.webp";
 import logo from "@/assets/logo.webp";
 import { motion } from "framer-motion";
@@ -70,6 +71,7 @@ const AboutSection = () => {
             </div>
           </div>
         </div>
+        <OrderCTA>Contame qué querés festejar</OrderCTA>
       </div >
     </section >
   );

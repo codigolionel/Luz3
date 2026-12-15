@@ -1,5 +1,6 @@
+import OrderCTA from "@/components/OrderCTA";
 import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
@@ -87,6 +88,7 @@ const FAQSection = () => {
             );
           })}
         </div>
+        <OrderCTA>Consultá por WhatsApp</OrderCTA>
       </div>
     </section>
   );

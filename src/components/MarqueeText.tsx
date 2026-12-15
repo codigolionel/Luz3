@@ -14,10 +14,12 @@ const MarqueeText = () => {
   const isVisible = useRef(true);
 
   useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (preference.matches) return;
     const speed = 0.8; // px per frame
 
     const animate = () => {
-      if (!isVisible.current) {
+      if (!isVisible.current || preference.matches) {
         raf.current = 0;
         return;
       }
@@ -63,9 +65,9 @@ const MarqueeText = () => {
       aria-hidden="true"
     >
       {/* Left fade */}
-      <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-white to-transparent" />
+      <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-32 bg-gradient-to-r from-cream to-transparent" />
       {/* Right fade */}
-      <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-white to-transparent" />
+      <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-32 bg-gradient-to-l from-cream to-transparent" />
 
       {/* Scrolling track — two copies side by side for seamless loop */}
       <div className="flex whitespace-nowrap">
@@ -76,7 +78,7 @@ const MarqueeText = () => {
           <span
             className="text-6xl md:text-[80px] font-serif tracking-[0.08em]"
             style={{
-              color: "#F8B2CC", // Brand pink
+              color: "#8E4FC9", // Brand pink
               whiteSpace: "pre"
             }}
           >
@@ -90,7 +92,7 @@ const MarqueeText = () => {
           <span
             className="text-6xl md:text-[80px] font-serif tracking-[0.08em]"
             style={{
-              color: "#F8B2CC",
+              color: "#8E4FC9",
               whiteSpace: "pre"
             }}
           >

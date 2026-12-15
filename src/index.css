@@ -5,45 +5,45 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 15%;
+    --foreground: 261 34% 25%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 15%;
+    --card-foreground: 261 34% 25%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 15%;
+    --popover-foreground: 261 34% 25%;
 
-    --primary: 16 85% 67%;
+    --primary: 338.095238 77.777778% 47.647059%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 31 26% 65%;
+    --secondary: 271 53% 55%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 275 69% 97%;
+    --muted-foreground: 261 20% 40%;
 
-    --accent: 338 83% 83%;
-    --accent-foreground: 0 0% 15%;
+    --accent: 275 69% 87.5%;
+    --accent-foreground: 261 34% 25%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 16 85% 67%;
+    --border: 275 35% 87%;
+    --input: 275 35% 87%;
+    --ring: 338.1 77.8% 47.6%;
 
     --radius: 1rem;
 
-    --cream: 31 20% 97%;
-    --rose: 338 83% 83%;
-    --rose-light: 338 83% 94%;
-    --chocolate: 0 0% 15%;
-    --chocolate-light: 31 26% 65%;
-    --gold: 16 85% 67%;
-    --gold-light: 16 85% 85%;
+    --cream: 40 70% 98%;
+    --rose: 338.095238 77.777778% 47.647059%;
+    --rose-light: 275 69% 94%;
+    --chocolate: 261 34% 25%;
+    --chocolate-light: 271 53% 55%;
+    --gold: 271 53% 55%;
+    --gold-light: 275 69% 87.5%;
 
     /* Accent used by theme palette (see tailwind.config.ts `celeste`). */
-    --celeste: 167 56% 76%;
+    --celeste: 183 53% 55%;
   }
 }
 
@@ -53,19 +53,17 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans selection:bg-rose-light selection:text-chocolate relative;
-    /* Soft premium grain texture */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    @apply bg-cream text-foreground font-sans selection:bg-rose-light selection:text-chocolate relative;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-medium tracking-tight;
+    @apply font-serif font-extrabold tracking-tight;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-rose;
+    @apply text-chocolate;
   }
   .border-gradient {
     border: 1px solid transparent;
@@ -74,3 +72,104 @@
     background-clip: padding-box, border-box;
   }
 }
+
+@layer base {
+  html { scroll-padding-top: 6rem; scrollbar-color: #8E4FC9 #F7F0FC; }
+  body { line-height: 1.65; caret-color: #D81B60; }
+  h1, h2 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid #8E4FC9; outline-offset: 4px; }
+  p.font-light { font-weight: 400; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Shared afternoon light. Paint only: section geometry stays unchanged. */
+main > section:not(.pastry-hero) {
+  background-color: hsl(var(--cream));
+  background-image:
+    linear-gradient(to bottom, hsl(var(--cream)), transparent 80px, transparent calc(100% - 80px), hsl(var(--cream))),
+    radial-gradient(ellipse at 12% 35%, rgb(79 195 201 / 0.07), transparent 62%),
+    radial-gradient(ellipse at 88% 60%, rgb(142 79 201 / 0.06), transparent 65%);
+}
+main > section:nth-of-type(even):not(.pastry-hero) {
+  background-image:
+    linear-gradient(to bottom, hsl(var(--cream)), transparent 80px, transparent calc(100% - 80px), hsl(var(--cream))),
+    radial-gradient(ellipse at 85% 30%, rgb(236 59 122 / 0.05), transparent 65%),
+    radial-gradient(ellipse at 10% 65%, rgb(227 201 245 / 0.1), transparent 65%);
+}
+/* One restrained treatment, shared by thumbnails, hover and enlarged images. */
+img[data-photo="pastry"] {
+  filter: brightness(1.025) contrast(0.985) saturate(1.025);
+}
+.gallery-atmosphere {
+  opacity: 0.08;
+  mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
+}
+.gallery-wash {
+  background: linear-gradient(to bottom, hsl(var(--cream)), rgb(255 253 248 / 0.45) 25%, rgb(255 253 248 / 0.45) 75%, hsl(var(--cream)));
+}
+/* Avoid competing grain, glows and dark photo overlays. */
+main > section > .pointer-events-none[class*="blur"],
+main > section > div[class*="blur-"] { opacity: 0; }
+main article [class*="from-black/40"],
+#catalogo [class*="from-black/40"] { opacity: 0; }
+footer { background-image: linear-gradient(to bottom, hsl(var(--cream)), transparent 48px); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-photo="pastry"], main [style*="transform"] { transform: none !important; }
+}
+
+/* Gentle expanding ring keeps the contact action discoverable. */
+.whatsapp-pulse {
+  position: absolute;
+  inset: 0;
+  border: 2px solid #25D366;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: whatsapp-expand 3s ease-out infinite;
+}
+@keyframes whatsapp-expand {
+  0%, 15% { transform: scale(1); opacity: 0.5; }
+  75%, 100% { transform: scale(1.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-pulse { animation: none !important; opacity: 0; }
+}
+
+@layer components {
+  .order-cta { @apply inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-center font-sans text-base font-bold leading-normal text-white shadow-sm hover:bg-chocolate; }
+}
+/* A gentle hover pace across all actions, also on mouse-out. */
+a, button { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: 800ms !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+main p[class*="text-foreground/60"], main p[class*="text-chocolate/60"] { color: hsl(var(--foreground) / 0.82); }
+@media (max-width: 767px) {
+  main p { font-size: 1rem; line-height: 1.7; font-weight: 400; }
+  main button, main a { font-size: 1rem; letter-spacing: 0.025em; }
+  main span[class*="text-xs"] { font-size: 0.875rem; letter-spacing: 0.08em; }
+  #catalogo article h3 { font-size: 1.375rem; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) { a, button { transition-duration: 0.01ms !important; } }
+
+@layer components {
+  .landing-shell {
+    --hero-background: linear-gradient(115deg, #f1e3ef 0%, #f8efdf 60%, #e1eeea 100%);
+    background: var(--hero-background) top / 100% 5rem no-repeat;
+  }
+  @media (max-width: 767px) {
+    .landing-shell {
+      --hero-background: linear-gradient(120deg, #e9d4ea, #efd9da 54%, #efdfc7);
+    }
+  }
+  .site-header {
+    background-color: transparent;
+    transition: background-color 280ms ease, box-shadow 280ms ease;
+  }
+  .site-header[data-scrolled="true"] {
+    background-color: #fbf6ee;
+    box-shadow: 0 4px 18px rgb(58 42 85 / 0.07);
+  }
+  .nav-label, .nav-link { @apply font-sans font-bold text-[#783ba5]; }
+  .nav-link { @apply whitespace-nowrap rounded-xl px-4 py-3 text-base hover:bg-rose-light hover:text-rose; }
+}
+header svg { transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1); }

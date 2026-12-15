@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import { motion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import type { Product } from "@/data/types";
@@ -31,7 +32,7 @@ const cardVariants: Variants = {
   },
 };
 
-const ProductCard = ({ product, index, onOpen }: ProductCardProps) => {
+const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCard({ product, index, onOpen }, ref) {
   const handleReserve = () => {
     const messageText =
       `Hola, quiero hacer una reserva.\n\n` +
@@ -45,6 +46,7 @@ const ProductCard = ({ product, index, onOpen }: ProductCardProps) => {
 
   return (
     <motion.article
+      ref={ref}
       custom={index}
       variants={cardVariants}
       initial="hidden"
@@ -55,7 +57,7 @@ const ProductCard = ({ product, index, onOpen }: ProductCardProps) => {
     >
       {/* ── Image Container ── */}
       <div className="relative aspect-[4/5] overflow-hidden bg-cream">
-        <img
+        <img data-photo="pastry"
           src={product.image}
           alt={product.title}
           loading="lazy"
@@ -69,11 +71,11 @@ const ProductCard = ({ product, index, onOpen }: ProductCardProps) => {
 
       {/* ── Content ── */}
       <div className="flex flex-1 flex-col p-5 pt-4">
-        <h3 className="font-serif text-lg font-medium leading-snug text-chocolate transition-colors duration-300 group-hover:text-rose md:text-xl">
+        <h3 className="font-serif text-xl font-bold leading-snug text-chocolate transition-colors duration-300 group-hover:text-rose md:text-xl">
           {product.title}
         </h3>
 
-        <p className="flex-1 font-sans text-xs font-light leading-relaxed text-foreground/60 md:text-sm">
+        <p className="flex-1 font-sans text-base font-normal leading-relaxed text-foreground/80">
           {product.description}
         </p>
 
@@ -84,7 +86,7 @@ const ProductCard = ({ product, index, onOpen }: ProductCardProps) => {
               e.stopPropagation();
               handleReserve();
             }}
-            className="inline-flex items-center justify-center rounded-full bg-white border border-rose px-6 py-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.18em] text-rose shadow-sm transition-colors hover:bg-rose hover:text-white"
+            className="inline-flex items-center justify-center rounded-full bg-white border border-rose w-full px-4 py-3 font-sans text-base font-bold tracking-wide text-rose shadow-sm transition-colors hover:bg-rose hover:text-white"
           >
             RESERVA YA
           </button>
@@ -92,6 +94,6 @@ const ProductCard = ({ product, index, onOpen }: ProductCardProps) => {
       </div>
     </motion.article>
   );
-};
+});
 
 export default ProductCard;

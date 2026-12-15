@@ -1,5 +1,6 @@
+import OrderCTA from "@/components/OrderCTA";
 import { motion } from "framer-motion";
-import { Heart, Award, Sparkles, MessageCircle } from "lucide-react";
+import { Heart, Award, Sparkles, MessageCircle } from "@/components/ui/BrandIcons";
 import sweetProductsGroup from "@/assets/offers.webp";
 
 const steps = [
@@ -44,14 +45,14 @@ const OffersSection = () => {
           >
             Tortas que se hacen a medida, no en serie
           </motion.h2>
-          <p className="text-[#bca68e] font-sans text-sm md:text-base font-medium uppercase tracking-[0.15em] mt-4">
+          <p className="text-chocolate/80 font-sans text-sm md:text-base font-medium uppercase tracking-[0.15em] mt-4">
             Desde cumpleaños hasta bodas — cada pedido es único
           </p>
         </div>
 
         {/* Central Image */}
         <div className="flex justify-center mb-10">
-          <img
+          <img data-photo="pastry"
             src={sweetProductsGroup}
             alt="Grupo de tortas y dulces artesanales"
             className="w-full max-w-[620px] h-auto object-contain transition-transform duration-500 hover:scale-105"
@@ -61,10 +62,10 @@ const OffersSection = () => {
 
         {/* Bottom Section */}
         <div className="flex flex-col items-center">
-          <span className="text-[#f28b66] font-sans text-base md:text-lg font-bold uppercase tracking-[0.25em] mb-3">
+          <span className="text-chocolate font-sans text-base md:text-lg font-bold uppercase tracking-[0.25em] mb-3">
             Hecho con tiempo, dedicación y mucho amor
           </span>
-          <div className="w-12 h-[2px] bg-[#f28b66] mb-5" />
+          <div className="w-12 h-[2px] bg-turquoise/30 mb-5" />
           <p className="text-foreground/60 font-sans text-lg md:text-lg max-w-[480px] leading-relaxed">
             Porque detrás de cada torta hay un festejo, una persona y un momento que no se repite. Por eso cada pedido lo trabajo como si fuera el mío.
           </p>
@@ -103,6 +104,7 @@ const OffersSection = () => {
             ))}
           </div>
         </div>
+        <OrderCTA>Empecemos a planear tu torta</OrderCTA>
       </div>
     </section>
   );
