@@ -263,8 +263,9 @@ main p[class*="text-foreground/60"], main p[class*="text-chocolate/60"] { color:
   }
   .site-header {
     background-color: transparent;
-    transition: background-color 280ms ease, box-shadow 280ms ease;
+    transition: background-color 280ms ease, box-shadow 280ms ease, transform 400ms ease;
   }
+  .site-header[data-hidden="true"] { transform: translateY(-100%); }
   .site-header[data-scrolled="true"] {
     background-color: #fbf6ee;
     box-shadow: 0 4px 18px rgb(58 42 85 / 0.07);
@@ -281,7 +282,7 @@ main p[class*="text-foreground/60"], main p[class*="text-chocolate/60"] { color:
     .site-header[data-scrolled="false"] .site-header-logo-hero { opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .site-header-logo, .site-header-logo-hero { transition: none; }
+    .site-header, .site-header-logo, .site-header-logo-hero { transition: none; }
   }
   .nav-label, .nav-link { @apply font-sans font-bold text-[#783ba5]; }
   .nav-link { @apply relative whitespace-nowrap px-4 py-3 text-base; }

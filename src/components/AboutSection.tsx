@@ -1,7 +1,6 @@
 import OrderCTA from "@/components/OrderCTA";
 import logo from "@/assets/logo-nuevo.webp";
 import { motion } from "framer-motion";
-import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 const AboutSection = () => {
   return (
@@ -38,7 +37,6 @@ const AboutSection = () => {
               Mi verdadera Pasión
             </motion.h2>
             <div className="flex justify-center lg:justify-start">
-              <ElegantDivider />
             </div>
 
             <motion.p

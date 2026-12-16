@@ -1,9 +1,9 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { X, ChevronLeft, ChevronRight } from "@/components/ui/BrandIcons";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import "./GallerySection.css";
-import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 import galBack from "@/assets/gal-back.webp";
 
@@ -18,41 +18,40 @@ import laura from "@/assets/laura.webp";
 import maciel from "@/assets/Maciel.webp";
 import minions from "@/assets/minions.webp";
 
-const images: { src: string; alt: string; fit?: "contain" | "cover"; className?: string }[] = [
+const images = [
   { src: minions, alt: "personajes minions" },
   { src: harryPotter, alt: "harry-Potter" },
-  { src: batman, alt: "Batman", fit: "cover" },
-  { src: amongUs, alt: "personaje rojo 3D", fit: "cover" },
+  { src: batman, alt: "Batman" },
+  { src: amongUs, alt: "personaje rojo 3D" },
   { src: bautistaAuto, alt: "Aauto azul con nombre" },
   { src: egresados, alt: "Gorro egresado mas estrella" },
   { src: benraiza, alt: "lavarropas con muñeco" },
   { src: laura, alt: "útiles escolares coloridos" },
   { src: maciel, alt: "Piolín y personajes Looney Tunes" },
-  { src: fernet2, alt: "lata de Fernet realista", fit: "cover" },
+  { src: fernet2, alt: "lata de Fernet realista" },
 ];
 
 const GallerySection = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const reducedMotion = useReducedMotion();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const isOpen = lightboxIndex !== null;
+  useDialogFocus(isOpen, dialogRef);
 
   const close = () => setLightboxIndex(null);
   const prev = useCallback(() => setLightboxIndex((i) => (i !== null ? (i - 1 + images.length) % images.length : null)), []);
   const next = useCallback(() => setLightboxIndex((i) => (i !== null ? (i + 1) % images.length : null)), []);
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isOpen) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
     document.addEventListener("keydown", handler);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handler);
-      document.body.style.overflow = "";
-    };
-  }, [lightboxIndex, prev, next]);
+    return () => document.removeEventListener("keydown", handler);
+  }, [isOpen, prev, next]);
 
   return (
     <section id="gallery" className="pt-16 pb-14 md:pt-20 md:pb-20 bg-white text-chocolate relative overflow-hidden">
@@ -80,7 +79,6 @@ const GallerySection = () => {
           >
             Galería
           </motion.h2>
-          <ElegantDivider />
         </div>
 
         <div className="gallery-composition relative z-10 max-w-6xl mx-auto">
@@ -123,6 +121,7 @@ const GallerySection = () => {
       {
         lightboxIndex !== null && createPortal(
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-label="Imagen ampliada de la galería"

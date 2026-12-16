@@ -1,6 +1,8 @@
 import { whatsappLink } from "@/lib/whatsapp";
 import OrderCTA from "@/components/OrderCTA";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
+import { useDialogFocus } from "@/hooks/useDialogFocus";
 import { X, ChevronLeft, ChevronRight, ArrowThinRight } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 import cakeClassic from "@/assets/hero-cakes1.webp";
@@ -8,7 +10,6 @@ import cupcake from "@/assets/gallery-cupcakes1.webp";
 import cakePop from "@/assets/gallery-cakepops1.webp";
 import oreo from "@/assets/chocolate-covered-oreos1.webp";
 import icePop from "@/assets/gallery-popsicles1.webp";
-import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 type ProductShowcase = {
   title: string;
@@ -16,7 +17,6 @@ type ProductShowcase = {
   description: string;
   image: string;
   color: string;
-  subtitle?: string;
 };
 
 const products: ProductShowcase[] = [
@@ -64,25 +64,24 @@ const products: ProductShowcase[] = [
 
 const ProductSection = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const isOpen = lightboxIndex !== null;
+  useDialogFocus(isOpen, dialogRef);
 
   const close = () => setLightboxIndex(null);
   const prev = useCallback(() => setLightboxIndex((i) => (i !== null ? (i - 1 + products.length) % products.length : null)), []);
   const next = useCallback(() => setLightboxIndex((i) => (i !== null ? (i + 1) % products.length : null)), []);
 
   useEffect(() => {
-    if (lightboxIndex === null) return;
+    if (!isOpen) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
     document.addEventListener("keydown", handler);
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.removeEventListener("keydown", handler);
-      document.body.style.overflow = "";
-    };
-  }, [lightboxIndex, prev, next]);
+    return () => document.removeEventListener("keydown", handler);
+  }, [isOpen, prev, next]);
 
   return (
     <section id="products" className="pt-14 md:pt-32 pb-8 md:pb-12 bg-background relative overflow-hidden">
@@ -101,7 +100,6 @@ const ProductSection = () => {
           >
             La Colección
           </motion.h2>
-          <ElegantDivider />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-y-7 gap-x-4">
@@ -120,23 +118,21 @@ const ProductSection = () => {
               >
                 <div className="flex h-full flex-col">
                   {/* Top photo */}
-                  <div className="h-64 md:h-72 shrink-0 w-full overflow-hidden">
+                  <button
+                    type="button"
+                    aria-label={`Ampliar foto: ${p.title}`}
+                    className="block h-64 md:h-72 shrink-0 w-full overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-chocolate"
+                  >
                     <img data-photo="pastry"
                       src={p.image}
                       alt={p.title}
                       loading="lazy"
                       className="h-full w-full object-cover"
                     />
-                  </div>
+                  </button>
 
                   <div className={`${p.color} pastry-panel collection-details relative -mt-5 flex-1 rounded-t-[1.25rem] px-6 py-7 text-chocolate lg:px-4 xl:px-6`}>
-                    {p.subtitle ? (
-                      <span className="block font-sans text-sm md:text-base font-semibold tracking-[0.18em] uppercase text-chocolate/90">
-                        {p.subtitle}
-                      </span>
-                    ) : null}
-
-                    <h3 className={`${p.subtitle ? "mt-6" : "mt-0"} font-sans text-[clamp(1.625rem,18cqw,2.375rem)] leading-[1.05] tracking-tight text-chocolate`}>
+                    <h3 className="mt-0 font-sans text-[clamp(1.625rem,18cqw,2.375rem)] leading-[1.05] tracking-tight text-chocolate">
                       {p.title}
                     </h3>
 
@@ -164,12 +160,18 @@ const ProductSection = () => {
       </div>
 
       {/* Lightbox */}
-      {lightboxIndex !== null && (
+      {lightboxIndex !== null && createPortal(
         <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Imagen ampliada de la colección"
           className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center animate-in fade-in duration-300"
           onClick={close}
         >
           <button
+            type="button"
+            aria-label="Cerrar imagen"
             onClick={(e) => { e.stopPropagation(); close(); }}
             className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors"
           >
@@ -177,6 +179,8 @@ const ProductSection = () => {
           </button>
 
           <button
+            type="button"
+            aria-label="Imagen anterior"
             onClick={(e) => { e.stopPropagation(); prev(); }}
             className="absolute left-4 md:left-8 w-12 h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors"
           >
@@ -191,13 +195,15 @@ const ProductSection = () => {
           />
 
           <button
+            type="button"
+            aria-label="Imagen siguiente"
             onClick={(e) => { e.stopPropagation(); next(); }}
             className="absolute right-4 md:right-8 w-12 h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors"
           >
             <ChevronRight className="w-10 h-10" strokeWidth={1} />
           </button>
 
-          <div className="absolute bottom-10 text-center w-full">
+          <div className="pointer-events-none absolute bottom-10 text-center w-full">
             <p className="text-white font-serif italic text-2xl tracking-wide">
               {products[lightboxIndex].title}
             </p>
@@ -205,7 +211,8 @@ const ProductSection = () => {
               {products[lightboxIndex].description}
             </p>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </section>
   );

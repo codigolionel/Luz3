@@ -10,7 +10,7 @@ interface ProductCardProps {
   product: Product;
   delay: number;
   reducedMotion: boolean;
-  onOpen?: (product: Product) => void;
+  onOpen: (product: Product) => void;
 }
 
 const cardVariants: Variants = {
@@ -46,7 +46,7 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
     window.open(reservationLink(product.title), "_blank", "noopener,noreferrer");
   };
 
-  const handleOpen = () => onOpen?.(product);
+  const handleOpen = () => onOpen(product);
 
   return (
     <motion.article
@@ -70,6 +70,15 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
         </motion.div>
+        <button
+          type="button"
+          aria-label={`Ver detalle de ${product.title}`}
+          className="absolute inset-0 z-10 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-chocolate"
+          onClick={(event) => {
+            event.stopPropagation();
+            handleOpen();
+          }}
+        />
 
         {/* Hover gradient overlay */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

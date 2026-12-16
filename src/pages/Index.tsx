@@ -18,7 +18,7 @@ const Index = () => (
   <div className="landing-shell min-h-screen">
     <Header />
 
-    <main id="main-content">
+    <main id="main-content" tabIndex={-1}>
       <Hero />
       <ProductSection />
       <OffersSection />

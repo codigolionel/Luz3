@@ -2,7 +2,6 @@ import { whatsappLink } from "@/lib/whatsapp";
 import promoCake from "@/assets/promo-cake.webp";
 import damask from "@/assets/fondo-damasco.webp";
 import { motion } from "framer-motion";
-import { ElegantDivider } from "@/components/ui/ElegantDivider";
 import { ChevronRight } from "@/components/ui/BrandIcons";
 
 const PromoBanner = () => {
@@ -25,7 +24,6 @@ const PromoBanner = () => {
                 ¿Ya tenés la torta?
               </h2>
               <div className="flex justify-center md:justify-start">
-                <ElegantDivider />
               </div>
               <p className="text-chocolate/80 font-sans font-light mt-4 text-lg leading-relaxed max-w-md mx-auto md:mx-0">
                 Los pedidos se confirman con anticipación. Si tenés un festejo en puerta, no esperes, ¡escribime ahora y reservo tu fecha!

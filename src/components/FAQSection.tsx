@@ -2,7 +2,6 @@ import OrderCTA from "@/components/OrderCTA";
 import { useState } from "react";
 import { ChevronDown } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
-import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 const faqs = [
   {
@@ -48,7 +47,6 @@ const FAQSection = () => {
           >
             Preguntas Frecuentes
           </motion.h2>
-          <ElegantDivider />
         </div>
 
         <div className="flex flex-col gap-4">

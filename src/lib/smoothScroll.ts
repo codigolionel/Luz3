@@ -8,7 +8,6 @@ export function startSmoothScroll() {
     instance?.destroy();
     instance = preference.matches ? null : new Lenis({
       autoRaf: true,
-      anchors: { offset: -96 },
       duration: 1.15,
       smoothWheel: true,
       syncTouch: false,
@@ -27,7 +26,10 @@ export function startSmoothScroll() {
   return () => { observer.disconnect(); preference.removeEventListener("change", setup); instance?.destroy(); instance = null; };
 }
 export function scrollToTarget(target: HTMLElement | number) {
-  if (instance) { instance.scrollTo(target, { offset: typeof target === "number" ? 0 : -96 }); return; }
+  if (instance) {
+    instance.scrollTo(target);
+    return;
+  }
   const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
   if (typeof target === "number") window.scrollTo({ top: target, behavior });
   else target.scrollIntoView({ behavior, block: "start" });
