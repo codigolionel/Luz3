@@ -2,8 +2,9 @@ import { whatsappLink } from "@/lib/whatsapp";
 import { scrollToTarget } from "@/lib/smoothScroll";
 import { useEffect, useRef, useState } from "react";
 import { Instagram, Facebook } from "lucide-react";
-import { ChevronUp } from "@/components/ui/BrandIcons";
+import { ChevronUp, Phone, Envelope } from "@/components/ui/BrandIcons";
 import cartela from "@/assets/cartela-luz.webp";
+import linelLogo from "@/assets/linel-logo.webp";
 
 const navigation = [
   { id: "", label: "Inicio" },
@@ -82,10 +83,12 @@ const Footer = () => {
           <div>
             <h2 className="footer-heading">Contacto</h2>
             <address className="mb-4 flex flex-col items-center gap-2 not-italic md:items-start">
-              <a className="footer-link text-xl font-bold" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <a className="footer-link inline-flex items-center gap-2 text-xl font-bold" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <Phone className="h-4 w-4 shrink-0 text-[#a6e6e5]" />
                 +54 9 11 2541 9191
               </a>
-              <a className="footer-link break-all" href="mailto:B_romina2024@hotmail.com">
+              <a className="footer-link inline-flex items-center gap-2 break-all" href="mailto:B_romina2024@hotmail.com">
+                <Envelope className="h-4 w-4 shrink-0 text-[#a6e6e5]" />
                 B_romina2024@hotmail.com
               </a>
             </address>
@@ -182,9 +185,12 @@ const Footer = () => {
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-6 pb-24 text-center text-sm text-white/80 lg:flex-row lg:px-14 lg:pb-8">
           <p>© {new Date().getFullYear()} Linel. Todos los derechos reservados.</p>
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <a href="/politica-de-privacidad.html" target="_blank" rel="noopener noreferrer" className="footer-link">Política de privacidad</a>
-            <a href="https://linel.com.ar" target="_blank" rel="noopener noreferrer" className="footer-link">Linel.com.ar</a>
+            <a href="https://linel.com.ar" target="_blank" rel="noopener noreferrer" className="footer-link inline-flex items-center gap-0">
+              <img src={linelLogo} alt="" width="28" height="28" className="h-7 w-7 object-contain" />
+              Linel.com.ar
+            </a>
           </div>
         </div>
       </div>

@@ -14,6 +14,8 @@ import StarSvg from "@/assets/icons/zondicons/star-full.svg?raw";
 import PlaySvg from "@/assets/icons/zondicons/play.svg?raw";
 import ArrowThinRightSvg from "@/assets/icons/zondicons/arrow-thin-right.svg?raw";
 import CheckmarkSvg from "@/assets/icons/zondicons/checkmark.svg?raw";
+import PhoneSvg from "@/assets/icons/zondicons/phone.svg?raw";
+import EnvelopeSvg from "@/assets/icons/zondicons/envelope.svg?raw";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -40,3 +42,5 @@ export const Star = createIcon(StarSvg);
 export const Play = createIcon(PlaySvg);
 export const ArrowThinRight = createIcon(ArrowThinRightSvg);
 export const Checkmark = createIcon(CheckmarkSvg);
+export const Phone = createIcon(PhoneSvg);
+export const Envelope = createIcon(EnvelopeSvg);
