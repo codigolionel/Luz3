@@ -86,12 +86,33 @@
   filter: drop-shadow(0 12px 9px rgb(104 51 42 / 14%));
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art::after {
-    animation: floral-reveal 4.2s .6s ease-in-out backwards;
+  .hero-art {
+    animation: hero-fade 1.9s ease-in-out backwards;
   }
-  @keyframes floral-reveal {
-    from { opacity: 0; }
-    to { opacity: .32; }
+  .hero-art img {
+    animation: cake-settle 3s cubic-bezier(.22,.6,.35,1) backwards;
+  }
+  .hero-copy h1 {
+    animation: hero-rise 1.45s .25s ease-out backwards;
+  }
+  .hero-copy p {
+    animation: hero-rise 1.15s .72s ease-out backwards;
+  }
+  .hero-copy .order-cta {
+    animation: hero-fade .85s 1.08s ease-out backwards;
+  }
+  .hero-copy .order-cta:focus-visible {
+    opacity: 1 !important;
+  }
+  @keyframes hero-rise {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes hero-fade {
+    from { opacity: 0; pointer-events: none; }
+    1% { pointer-events: auto; }
+  }
+  @keyframes cake-settle {
+    from { transform: scale(.975); }
   }
 }
 @media (max-width: 767px) {

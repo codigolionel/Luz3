@@ -256,8 +256,21 @@ main p[class*="text-foreground/60"], main p[class*="text-chocolate/60"] { color:
     position: absolute;
     z-index: -1;
     pointer-events: none;
-    inset: -3rem -4rem -3rem;
-    background: radial-gradient(ellipse closest-side, #fbf6ee 70%, transparent 100%);
+    inset: -.75rem -1rem -1.25rem;
+    background: linear-gradient(#fbf6ee, #f9ebef 70%, #f1e5f5);
+    mask-image:
+      linear-gradient(to right, transparent, black 1.4rem, black calc(100% - 1.4rem), transparent),
+      linear-gradient(transparent, black 1.2rem, black calc(100% - 1.65rem), transparent);
+    mask-composite: intersect;
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    #desktop-products::before {
+      backdrop-filter: blur(14px);
+      background: linear-gradient(#fbf6eeed, #faeaf0e6 70%, #f0e4f5db);
+    }
+    .site-header[data-scrolled="false"] #desktop-products::before {
+      background: linear-gradient(#f6eddd55, #f6edddbf 70%, #f6eddd80);
+    }
   }
   .nav-link::after {
     content: "";

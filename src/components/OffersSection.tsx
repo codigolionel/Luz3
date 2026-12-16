@@ -1,29 +1,24 @@
 import OrderCTA from "@/components/OrderCTA";
 import { motion } from "framer-motion";
-import { Heart, Calendar, Sparkles, MessageCircle } from "@/components/ui/BrandIcons";
 import sweetProductsGroup from "@/assets/offers.webp";
 
 const steps = [
   {
-    icon: MessageCircle,
     step: 1,
     title: "Consultá por WhatsApp",
     desc: "Mandame un mensaje con tu idea, la fecha y para cuántas personas es. Con eso ya arrancamos.",
   },
   {
-    icon: Sparkles,
     step: 2,
     title: "Elegís diseño y sabor",
     desc: "Armamos juntos qué estilo y sabores. Te voy guiando para que quede justo como lo tenías en mente.",
   },
   {
-    icon: Calendar,
     step: 3,
     title: "Acordamos fecha y retiro",
     desc: "Nos ponemos de acuerdo en todo y coordinamos cuándo y cómo lo querés recibir.",
   },
   {
-    icon: Heart,
     step: 4,
     title: "A disfrutar el pedido",
     desc: "¡Lo tenés! Con todos los detalles que pediste. Solo te queda elegir quién corta la torta.",
@@ -71,7 +66,7 @@ const OffersSection = () => {
         </div>
 
         <div className="my-20 md:my-28">
-          <h2 className="mb-10 text-center text-balance font-serif text-[clamp(2rem,4.2vw,3.75rem)] font-normal leading-[1.1] text-[#973859] md:mb-14">
+          <h2 className="mb-10 text-center text-balance font-sans text-[clamp(1.75rem,3.6vw,3.25rem)] font-bold leading-[1.1] text-[#973859] md:mb-14">
             ¿Cómo hacer tu pedido?
           </h2>
           <ol className="grid grid-cols-1 gap-x-8 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
@@ -84,23 +79,15 @@ const OffersSection = () => {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, ease: "easeOut", delay: (s.step - 1) * 0.12 }}
               >
-                <div className="flex items-center gap-3 font-sans text-[0.8125rem] font-semibold uppercase tracking-[0.14em] text-[#5bb4b5] sm:justify-center">
-                  <s.icon
-                    className="absolute left-0 top-0 size-6 text-[#5bb4b5] sm:static"
-                    viewBox="-1 -1 22 22"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={1}
-                    strokeLinejoin="round"
-                  />
+                <div className="absolute left-0 top-1.5 grid size-7 place-items-center rounded-full border border-[#5bb4b5]/50 bg-transparent font-sans text-base font-bold leading-none text-[#5bb4b5] sm:static sm:mx-auto sm:size-8">
                   {s.step}
                 </div>
 
-                <h3 className="mt-1.5 text-balance font-serif text-xl font-normal tracking-normal leading-snug text-[#783ba5] sm:mt-3">
+                <h3 className="mt-1.5 text-balance font-sans text-lg font-bold tracking-normal leading-snug text-[#783ba5] sm:mt-3">
                   {s.title}
                 </h3>
 
-                <p className="mt-2 font-sans text-base leading-relaxed text-pretty text-chocolate/85 sm:mx-auto sm:max-w-[32ch]">
+                <p className="mt-2 font-sans text-[0.9375rem] leading-relaxed text-pretty text-chocolate/85 sm:mx-auto sm:max-w-[32ch]">
                   {s.desc}
                 </p>
               </motion.li>

@@ -48,15 +48,14 @@ const AboutSection = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
             >
-              Hago <span className="font-serif italic text-chocolate font-medium">tortas</span>  que cuentan historias. Cada pieza la pienso para vos, con ingredientes frescos y ese toque artesanal que marca la diferencia. <br></br>Porque cada festejo merece algo único — no una torta más, sino una especial para ese momento .<br></br>
-              Desde el diseño hasta el último detalle, le pongo el mismo cuidado y amor a cada pedido, sea un cumpleaños, una boda o cualquier festejo que valga la pena recordar.
+              Hago <span className="font-serif italic text-chocolate font-medium">tortas</span> que cuentan historias. Cada pieza la pienso para vos, con <strong className="font-bold text-chocolate">ingredientes frescos</strong> y ese toque artesanal que marca la diferencia. <br></br>Porque cada festejo merece <strong className="font-bold text-chocolate">algo único</strong> — no una torta más, sino una especial para ese momento.<br></br>
+              Desde el diseño hasta el último detalle, le pongo el mismo <strong className="font-bold text-chocolate">cuidado y amor</strong> a cada pedido, sea un cumpleaños, una boda o cualquier festejo que valga la pena recordar.
             </motion.p>
-            <p className="mt-4"></p>
-            <div className="mt-24 text-center text-chocolate">
-              <p className="font-serif text-2xl font-bold md:text-3xl">Romina Brito</p>
-              <p className="mt-2 font-sans text-xs font-semibold uppercase tracking-[0.12em]">Creadora de tortas y dulces personalizados</p>
+            <div className="mt-8 text-center lg:text-left text-chocolate">
+              <p className="font-script text-4xl leading-tight text-[#783ba5] md:text-[2.65rem]">Romina Brito</p>
+              <p className="mt-1 font-sans text-sm font-normal text-chocolate/80">Creadora de tortas y dulces personalizados</p>
             </div>
-            <div className="mt-4 flex justify-center">
+            <div className="mt-4 flex justify-center lg:justify-start">
               <img
                 src={logo}
                 alt="Luz de Rosa"

@@ -9,7 +9,7 @@ const navigation = [
   { id: "", label: "Inicio" },
   { id: "about", label: "Quién soy" },
   { id: "catalogo", label: "Productos" },
-  { id: "gallery", label: "Mi trabajo" },
+  { id: "gallery", label: "Galería" },
   { id: "faq", label: "Preguntas frecuentes" },
 ];
 

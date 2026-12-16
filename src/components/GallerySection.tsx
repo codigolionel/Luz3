@@ -76,7 +76,7 @@ const GallerySection = () => {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
           >
-            Mi trabajo
+            Galería
           </motion.h2>
           <ElegantDivider />
         </div>

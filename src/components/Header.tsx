@@ -27,7 +27,7 @@ const navLinks: NavLink[] = [
       { label: "Ice Pop", href: "#catalogo?category=Ice Pop" },
     ],
   },
-  { label: "Mi trabajo", href: "#gallery" },
+  { label: "Galería", href: "#gallery" },
   { label: "FAQ", href: "#faq" },
 ];
 
