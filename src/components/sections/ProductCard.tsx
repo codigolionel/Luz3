@@ -8,25 +8,23 @@ import { getCategoryButtonColors } from "@/data/categoryColors";
 
 interface ProductCardProps {
   product: Product;
-  index: number;
+  delay: number;
+  reducedMotion: boolean;
   onOpen?: (product: Product) => void;
 }
 
 const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
-  visible: (custom) => {
-    const i = typeof custom === "number" ? custom : 0;
-    return {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.6,
-        delay: i * 0.08,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    };
-  },
+  hidden: { opacity: 0, y: 32 },
+  visible: (delay: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      delay,
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+      opacity: { delay, duration: 0.48, ease: "easeOut" },
+    },
+  }),
   exit: {
     opacity: 0,
     scale: 0.9,
@@ -35,7 +33,15 @@ const cardVariants: Variants = {
   },
 };
 
-const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCard({ product, index, onOpen }, ref) {
+const photoVariants: Variants = {
+  hidden: { scale: 1.075 },
+  visible: (delay: number) => ({
+    scale: 1,
+    transition: { delay, duration: 1.25, ease: [0.25, 0.8, 0.3, 1] },
+  }),
+};
+
+const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCard({ product, delay, reducedMotion, onOpen }, ref) {
   const handleReserve = () => {
     window.open(reservationLink(product.title), "_blank", "noopener,noreferrer");
   };
@@ -45,22 +51,25 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
   return (
     <motion.article
       ref={ref}
-      custom={index}
+      custom={delay}
       variants={cardVariants}
-      initial="hidden"
-      animate="visible"
-      exit="exit"
+      initial={reducedMotion ? false : "hidden"}
+      whileInView={reducedMotion ? undefined : "visible"}
+      viewport={{ once: true, amount: 0.06 }}
+      exit={reducedMotion ? undefined : "exit"}
       className="pastry-card pastry-lift group relative flex flex-col overflow-hidden bg-white cursor-pointer"
       onClick={handleOpen}
     >
       {/* ── Image Container ── */}
       <div className="relative aspect-[4/5] overflow-hidden bg-cream">
-        <img data-photo="pastry"
-          src={product.image}
-          alt={product.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out will-change-transform group-hover:scale-110"
-        />
+        <motion.div className="h-full" variants={photoVariants} custom={delay}>
+          <img data-photo="pastry"
+            src={product.image}
+            alt={product.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          />
+        </motion.div>
 
         {/* Hover gradient overlay */}
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -68,12 +77,12 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
       </div>
 
       {/* ── Content ── */}
-      <div className="pastry-panel relative -mt-5 flex flex-1 flex-col rounded-t-[1.25rem] bg-white p-5">
-        <h3 className="font-serif text-xl font-bold leading-snug text-chocolate transition-colors duration-300 group-hover:text-rose md:text-xl">
+      <div className="pastry-panel relative -mt-4 flex flex-1 flex-col rounded-t-[1.25rem] bg-white p-5 lg:p-4">
+        <h3 className="font-serif text-lg font-bold leading-snug text-chocolate transition-colors duration-300 group-hover:text-rose md:text-xl">
           {product.title}
         </h3>
 
-        <p className="flex-1 font-sans text-base font-normal leading-relaxed text-foreground/80">
+        <p className="flex-1 font-sans text-base font-normal leading-relaxed text-chocolate">
           {product.description}
         </p>
 
@@ -84,7 +93,7 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
               e.stopPropagation();
               handleReserve();
             }}
-            className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 font-sans text-base font-semibold text-chocolate transition-colors lg:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${getCategoryButtonColors(product.category)}`}
+            className={`inline-flex min-h-12 w-auto max-w-full items-center justify-center gap-1 rounded-full px-5 py-3 font-sans text-base font-bold text-white hover:text-white focus:text-white active:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${getCategoryButtonColors(product.category)}`}
           >
             Reservá ya <ChevronRight className="h-4 w-4 shrink-0" />
           </button>

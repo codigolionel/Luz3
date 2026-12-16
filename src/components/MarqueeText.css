@@ -31,9 +31,6 @@
 @keyframes brand-scroll {
   to { transform: translateX(-50%); }
 }
-@media (hover: hover) {
-  .brand-marquee:hover .brand-marquee-track { animation-play-state: paused; }
-}
 @media (prefers-reduced-motion: reduce) {
   .brand-marquee-track { animation: none; margin-inline: auto; }
   .brand-marquee-group { min-width: 0; }

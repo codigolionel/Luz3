@@ -64,7 +64,7 @@ const FlavorsSection = () => {
               </div>
 
               <div className="pastry-panel relative mt-auto w-full h-64 md:h-72 shrink-0 overflow-hidden rounded-t-[1.25rem]">
-                <img data-photo="pastry"
+                <img data-photo="ingredients"
                   src={feature.image}
                   alt={feature.title}
                   loading="lazy"

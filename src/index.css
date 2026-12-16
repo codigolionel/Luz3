@@ -106,23 +106,63 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Shared afternoon light. Paint only: section geometry stays unchanged. */
-main > section:not(.pastry-hero) {
+/* The cream edges meet even when the catalogue changes height. */
+.landing-shell {
+  --edge-light: linear-gradient(hsl(var(--cream)), transparent var(--fade), transparent calc(100% - var(--fade)), hsl(var(--cream)));
+  --fade: min(7rem, 14%);
+}
+main > section:where(:not(.pastry-hero, .offers-atmosphere, .date-banner)) {
+  --light-x: 9%;
+  --shade-x: 91%;
   background-color: hsl(var(--cream));
   background-image:
-    linear-gradient(to bottom, hsl(var(--cream)), transparent 80px, transparent calc(100% - 80px), hsl(var(--cream))),
-    radial-gradient(ellipse at 12% 35%, rgb(79 195 201 / 0.07), transparent 62%),
-    radial-gradient(ellipse at 88% 60%, rgb(142 79 201 / 0.06), transparent 65%);
+    var(--edge-light),
+    radial-gradient(ellipse at var(--light-x) 29%, rgb(79 195 201 / 8%), transparent 59%),
+    radial-gradient(ellipse at var(--shade-x) 65%, rgb(236 59 122 / 6%), transparent 58%),
+    radial-gradient(ellipse at 55% 80%, rgb(142 79 201 / 5%), transparent 65%);
 }
-main > section:nth-of-type(even):not(.pastry-hero) {
-  background-image:
-    linear-gradient(to bottom, hsl(var(--cream)), transparent 80px, transparent calc(100% - 80px), hsl(var(--cream))),
-    radial-gradient(ellipse at 85% 30%, rgb(236 59 122 / 0.05), transparent 65%),
-    radial-gradient(ellipse at 10% 65%, rgb(227 201 245 / 0.1), transparent 65%);
+main > section:nth-of-type(even) {
+  --light-x: 92%;
+  --shade-x: 8%;
 }
+main > section.offers-atmosphere {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 32%, rgb(248 178 204 / 10%), transparent 50%),
+    radial-gradient(ellipse at 8% 70%, rgb(79 195 201 / 7%), transparent 55%),
+    linear-gradient(155deg, #45335e, #332449 78%, #3b2a50);
+}
+.offers-atmosphere::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('./assets/fondo-floral.webp') center top / 1100px auto repeat;
+  opacity: .24;
+  mix-blend-mode: multiply;
+  mask-image: linear-gradient(transparent, black 6rem, black calc(100% - 6rem), transparent);
+}
+.offers-atmosphere h2 { color: #fff9f8; }
+.offers-atmosphere h2 em, .offers-atmosphere .flex-col > span { color: #f3b5c4; }
+.offers-atmosphere .section-description, .offers-atmosphere li p { color: #f5eaf0; }
+.offers-atmosphere li h3 { color: #f6cfdd; }
+.offers-atmosphere li svg { color: #f3b5c4; }
+.offers-atmosphere li > div { color: #a7e0da; border-color: rgb(167 224 218 / 70%); }
 /* One restrained treatment, shared by thumbnails, hover and enlarged images. */
-img[data-photo="pastry"] {
-  filter: brightness(1.025) contrast(0.985) saturate(1.025);
+.offers-atmosphere img[data-photo] {
+  border-radius: 1.25rem;
+  filter: drop-shadow(0 14px 12px rgb(27 13 37 / 26%));
+}
+img[data-photo="pastry"], .sweet-table-banner img, .catalog-preview img {
+  filter: brightness(1.018) contrast(.99) saturate(1.02);
+}
+#gallery img[data-photo] {
+  filter: brightness(1.02) contrast(.985) saturate(.97);
+}
+img[data-photo="ingredients"] {
+  filter: brightness(1.015) contrast(1.025) saturate(1.035);
 }
 .pastry-card {
   border-radius: 1.25rem;
@@ -182,7 +222,7 @@ main article [class*="from-black/40"],
 .site-footer a:focus-visible { outline: 2px solid #a6e6e5; outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-photo="pastry"], main [style*="transform"] { transform: none !important; }
+  [data-photo], main [style*="transform"] { transform: none !important; }
 }
 
 /* Gentle expanding ring keeps the contact action discoverable. */
@@ -219,7 +259,7 @@ main p[class*="text-foreground/60"], main p[class*="text-chocolate/60"] { color:
 @layer components {
   .landing-shell {
     --hero-background: linear-gradient(90deg, #faf0dd, #f6eddd 50%, #d9ebe5);
-    background: var(--hero-background) top / 100% 5rem no-repeat;
+    background: var(--hero-background) top / 100% 6rem no-repeat;
   }
   .site-header {
     background-color: transparent;

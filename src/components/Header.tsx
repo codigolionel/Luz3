@@ -37,6 +37,7 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const desktopProductsRef = useRef<HTMLDivElement>(null);
@@ -47,6 +48,10 @@ const Header = () => {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) setMobileProductsOpen(false);
+  }, [mobileOpen]);
 
   useEffect(() => {
     if (!mobileOpen) return;
@@ -145,8 +150,27 @@ const Header = () => {
           </div>
           <nav aria-label="Navegación móvil" className="my-6 flex flex-col">
             {navLinks.map((link) => <div key={link.href} className="border-b border-violet/10 py-4">
-              <a href={link.href} onClick={(event) => navigate(event, link.href)} className="nav-label flex items-center justify-between text-xl hover:text-rose">{link.label}<ChevronRight className="h-4 w-4 text-violet" /></a>
-              {link.subLinks && <div className="mt-4 flex flex-wrap gap-2">{link.subLinks.map((sub) => <a key={sub.href} href={sub.href} onClick={(event) => navigate(event, sub.href)} className="nav-label rounded-xl bg-white px-4 py-2 text-base hover:bg-lilac">{sub.label}</a>)}</div>}
+              {link.subLinks ? (
+                <>
+                  <button type="button" className="nav-label flex w-full items-center justify-between text-left text-xl hover:text-rose" aria-expanded={mobileProductsOpen} aria-controls="mobile-products" onClick={() => setMobileProductsOpen((open) => !open)}>
+                    {link.label}<ChevronDown className={`h-4 w-4 text-violet transition-transform ${mobileProductsOpen ? "rotate-180" : ""}`} />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {mobileProductsOpen && <motion.div id="mobile-products" className="overflow-hidden"
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}>
+                      <div className="mt-4 flex flex-wrap gap-2 pb-1">
+                        <a href={link.href} onClick={(event) => navigate(event, link.href)} className="nav-label rounded-xl bg-white px-4 py-2 text-base hover:bg-lilac">Ver catálogo</a>
+                        {link.subLinks.map((sub) => <a key={sub.href} href={sub.href} onClick={(event) => navigate(event, sub.href)} className="nav-label rounded-xl bg-white px-4 py-2 text-base hover:bg-lilac">{sub.label}</a>)}
+                      </div>
+                    </motion.div>}
+                  </AnimatePresence>
+                </>
+              ) : (
+                <a href={link.href} onClick={(event) => navigate(event, link.href)} className="nav-label block text-xl hover:text-rose">{link.label}</a>
+              )}
             </div>)}
           </nav>
           <a href={whatsappLink("¿Cómo puedo pedir una torta?")} target="_blank" rel="noopener noreferrer" className="order-cta mt-auto" onClick={() => setMobileOpen(false)}>Pedí tu torta por WhatsApp<ChevronRight className="h-4 w-4 shrink-0" /></a>

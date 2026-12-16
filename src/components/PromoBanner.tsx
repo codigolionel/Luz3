@@ -7,8 +7,8 @@ import { ChevronRight } from "@/components/ui/BrandIcons";
 
 const PromoBanner = () => {
   return (
-    <section className="relative overflow-hidden bg-[#f4d3d4] bg-cover bg-center py-12 md:py-16"
-      style={{ backgroundImage: `linear-gradient(rgba(255, 248, 245, 0.55), rgba(255, 248, 245, 0.55)), url("${damask}")` }}>
+    <section className="date-banner relative overflow-hidden bg-[#f4d3d4] bg-cover bg-center py-12 md:py-16"
+      style={{ backgroundImage: `linear-gradient(135deg, rgba(255, 248, 245, 0.66), rgba(255, 248, 245, 0.52)), url("${damask}")` }}>
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
@@ -42,7 +42,7 @@ const PromoBanner = () => {
 
             <div className="flex-1 max-w-md relative">
               <div className="absolute inset-0 bg-gold/10 transform rotate-6 rounded-3xl" />
-              <img data-photo="pastry"
+              <img data-photo="people"
                 src={promoCake}
                 alt="Torta de cumpleaños premium"
                 loading="lazy"

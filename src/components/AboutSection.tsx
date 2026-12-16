@@ -51,7 +51,7 @@ const AboutSection = () => {
               Hago <span className="font-serif italic text-chocolate font-medium">tortas</span> que cuentan historias. Cada pieza la pienso para vos, con <strong className="font-bold text-chocolate">ingredientes frescos</strong> y ese toque artesanal que marca la diferencia. <br></br>Porque cada festejo merece <strong className="font-bold text-chocolate">algo único</strong> — no una torta más, sino una especial para ese momento.<br></br>
               Desde el diseño hasta el último detalle, le pongo el mismo <strong className="font-bold text-chocolate">cuidado y amor</strong> a cada pedido, sea un cumpleaños, una boda o cualquier festejo que valga la pena recordar.
             </motion.p>
-            <div className="mt-8 text-center lg:text-left text-chocolate">
+            <div className="mt-8 text-center lg:mt-14 lg:text-left text-chocolate">
               <p className="font-script text-4xl leading-tight text-[#783ba5] md:text-[2.65rem]">Romina Brito</p>
               <p className="mt-1 font-sans text-sm font-normal text-chocolate/80">Creadora de tortas y dulces personalizados</p>
             </div>

@@ -2,8 +2,9 @@
   isolation: isolate;
   overflow: hidden;
   background:
-    linear-gradient(transparent 78%, hsl(var(--cream))),
-    radial-gradient(ellipse at 74% 56%, #ffe8c5 0%, transparent 56%),
+    linear-gradient(transparent 75%, hsl(var(--cream))),
+    radial-gradient(ellipse at 74% 56%, rgb(236 59 122 / 7%), transparent 55%),
+    radial-gradient(ellipse at 32% 58%, rgb(227 201 245 / 10%), transparent 62%),
     var(--hero-background);
 }
 .hero-layout {
@@ -68,7 +69,8 @@
   mix-blend-mode: multiply;
   opacity: .32;
   mask-image: radial-gradient(ellipse at 54% 48%, black 45%, transparent 72%),
-    linear-gradient(transparent 3%, black 18%);
+    linear-gradient(transparent 3%, black 18%),
+    linear-gradient(90deg, transparent 8%, black 44%);
   mask-composite: intersect;
   pointer-events: none;
 }
@@ -140,7 +142,7 @@
   .hero-art::after {
     inset: -28% -12% 12% -10%;
     mask-image: radial-gradient(ellipse at 54% 48%, black 45%, transparent 72%),
-      linear-gradient(transparent, black 32%);
+      linear-gradient(transparent 12%, black 34%, black 68%, transparent 98%);
   }
   .hero-copy p {
     grid-row: 2;

@@ -192,14 +192,14 @@ const Footer = () => {
       {/* Scroll to Top */}
       <button
         onClick={scrollToTop}
-        className={`fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full flex items-center justify-center bg-chocolate/15 text-chocolate ring-1 ring-white/30 shadow-sm hover:bg-chocolate/30 focus-visible:bg-chocolate/30 ${showScrollTop
+        className={`fixed bottom-6 left-6 z-50 w-12 h-12 rounded-full flex items-center justify-center bg-white/40 backdrop-blur-sm text-[#3a2a55] ring-1 ring-[#3a2a55]/25 shadow-sm hover:bg-white/70 focus-visible:bg-white/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#783ba5] ${showScrollTop
           ? "opacity-100 translate-y-0"
           : "opacity-0 translate-y-2 pointer-events-none"
           }`}
         tabIndex={showScrollTop ? 0 : -1}
         aria-label="Volver al inicio"
       >
-        <ChevronUp className="w-5 h-5" />
+        <ChevronUp className="w-5 h-5 text-[#3a2a55]" />
       </button>
     </footer>
   );

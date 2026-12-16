@@ -1,6 +1,8 @@
 import { useState, useCallback, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X, ChevronLeft, ChevronRight } from "@/components/ui/BrandIcons";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import "./GallerySection.css";
 import { ElegantDivider } from "@/components/ui/ElegantDivider";
 
 import galBack from "@/assets/gal-back.webp";
@@ -25,13 +27,13 @@ const images: { src: string; alt: string; fit?: "contain" | "cover"; className?:
   { src: egresados, alt: "Gorro egresado mas estrella" },
   { src: benraiza, alt: "lavarropas con muñeco" },
   { src: laura, alt: "útiles escolares coloridos" },
-  // Center the last row (4/4/2) on mobile/tablet.
-  { src: maciel, alt: "Piolín y personajes Looney Tunes", className: "col-start-2 sm:col-start-2 lg:col-auto" },
+  { src: maciel, alt: "Piolín y personajes Looney Tunes" },
   { src: fernet2, alt: "lata de Fernet realista", fit: "cover" },
 ];
 
 const GallerySection = () => {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const reducedMotion = useReducedMotion();
 
   const close = () => setLightboxIndex(null);
   const prev = useCallback(() => setLightboxIndex((i) => (i !== null ? (i - 1 + images.length) % images.length : null)), []);
@@ -81,26 +83,27 @@ const GallerySection = () => {
           <ElegantDivider />
         </div>
 
-        <div className="grid grid-cols-4 sm:grid-cols-4 lg:grid-cols-5 gap-2 sm:gap-3 lg:gap-6 relative z-10 max-w-6xl mx-auto">
+        <div className="gallery-composition relative z-10 max-w-6xl mx-auto">
           {images.map((img, i) => (
-            <motion.div
+            <motion.button
               key={i}
-              className={`pastry-shadow pastry-lift relative rounded-xl md:rounded-[1.25rem] overflow-hidden group cursor-pointer aspect-[3/4] bg-white/10 ${img.className ?? ""}`}
+              type="button"
+              aria-label={`Ampliar foto: ${img.alt}`}
+              className="gallery-piece group"
               onClick={() => setLightboxIndex(i)}
-              initial={{ opacity: 0, y: 40 }}
+              initial={reducedMotion ? false : { opacity: 0.5, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.6, ease: "easeOut", delay: i * 0.12 }}
+              transition={{ duration: reducedMotion ? 0 : 0.85, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="absolute inset-2 rounded-md md:rounded-xl border border-white/40 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
               <img data-photo="pastry"
                 src={img.src}
                 alt={img.alt}
                 loading="lazy"
-                className={`w-full h-full ${img.fit === "cover" ? "object-cover" : "object-contain"} group-hover:scale-[1.02] transition-transform duration-700`}
+                className="w-full h-full object-cover transition-transform duration-700"
               />
-              <div className="pointer-events-none absolute inset-0 bg-chocolate/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            </motion.div>
+              <span className="gallery-open" aria-hidden="true">Ver detalle <ChevronRight className="h-4 w-4" /></span>
+            </motion.button>
           ))}
         </div>
 
@@ -118,12 +121,20 @@ const GallerySection = () => {
 
       {/* Lightbox */}
       {
-        lightboxIndex !== null && (
-          <div
-            className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-sm flex items-center justify-center animate-in fade-in duration-300"
+        lightboxIndex !== null && createPortal(
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Imagen ampliada de la galería"
+            data-lenis-prevent
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: reducedMotion ? 0 : 0.25 }}
+            className="fixed inset-0 z-[200] bg-black/95 flex items-center justify-center"
             onClick={close}
           >
             <button
+              aria-label="Cerrar imagen"
               onClick={(e) => { e.stopPropagation(); close(); }}
               className="absolute top-6 right-6 w-12 h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors"
             >
@@ -131,33 +142,37 @@ const GallerySection = () => {
             </button>
 
             <button
+              aria-label="Imagen anterior"
               onClick={(e) => { e.stopPropagation(); prev(); }}
               className="absolute left-4 md:left-8 w-12 h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors"
             >
               <ChevronLeft className="w-10 h-10" strokeWidth={1} />
             </button>
 
-            <img data-photo="pastry"
-              src={images[lightboxIndex].src}
-              alt={images[lightboxIndex].alt}
-              className="max-h-[85vh] max-w-[90vw] object-contain shadow-2xl animate-in zoom-in-95 duration-300"
-              onClick={(e) => e.stopPropagation()}
-            />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.img data-photo="pastry"
+                key={lightboxIndex}
+                src={images[lightboxIndex].src}
+                alt={images[lightboxIndex].alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.3, ease: "easeInOut" }}
+                className="max-h-[80dvh] max-w-[90vw] object-contain shadow-2xl"
+                onClick={(e) => e.stopPropagation()}
+              />
+            </AnimatePresence>
 
             <button
+              aria-label="Imagen siguiente"
               onClick={(e) => { e.stopPropagation(); next(); }}
               className="absolute right-4 md:right-8 w-12 h-12 flex items-center justify-center text-white/50 hover:text-white transition-colors"
             >
               <ChevronRight className="w-10 h-10" strokeWidth={1} />
             </button>
 
-            <div className="absolute bottom-16 md:bottom-14 text-center w-full">
-              <div className="mx-auto inline-block rounded-xl bg-black/70 px-5 py-3">
-                <p className="text-white font-serif italic text-xl tracking-wide">{images[lightboxIndex].alt}</p>
-                <p className="text-white/60 font-sans text-xs tracking-[0.2em] uppercase mt-2">{lightboxIndex + 1} &mdash; {images.length}</p>
-              </div>
-            </div>
-          </div>
+          </motion.div>,
+          document.body
         )
       }
     </section >

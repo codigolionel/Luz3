@@ -1,9 +1,10 @@
 import { reservationLink, whatsappLink } from "@/lib/whatsapp";
 import { useState, useEffect, useRef, useMemo } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { X, ChevronRight, Checkmark } from "@/components/ui/BrandIcons";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { X, ChevronLeft, ChevronRight, Checkmark } from "@/components/ui/BrandIcons";
 import ProductCard from "@/components/sections/ProductCard";
 import { useProducts } from "@/hooks/useProducts";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import type { Product } from "@/data/types";
 import { getCategoryButtonColors } from "@/data/categoryColors";
@@ -19,6 +20,10 @@ const ProductsSection = () => {
   const { products: allProducts } = useProducts();
   const didAutoSelectRef = useRef(false);
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [direction, setDirection] = useState(1);
+  const reducedMotion = useReducedMotion();
+  const isMobile = useIsMobile();
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const didPushModalStateRef = useRef(false);
   const isModalOpenRef = useRef(false);
 
@@ -35,6 +40,14 @@ const ProductsSection = () => {
       ? visibleProducts
       : visibleProducts.filter((p) => p.category === activeCategory);
   }, [activeCategory, allProducts]);
+
+  const showAdjacentProduct = (direction: number) => {
+    if (!activeProduct || filteredProducts.length < 2) return;
+    const index = filteredProducts.findIndex((product) => product.id === activeProduct.id);
+    if (index < 0) return;
+    setDirection(direction);
+    setActiveProduct(filteredProducts[(index + direction + filteredProducts.length) % filteredProducts.length]);
+  };
 
   /* ── Derive unique categories from data ── */
   const categories = useMemo(
@@ -96,6 +109,8 @@ const ProductsSection = () => {
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setActiveProduct(null);
+      if (e.key === "ArrowLeft") showAdjacentProduct(-1);
+      if (e.key === "ArrowRight") showAdjacentProduct(1);
     };
 
     document.addEventListener("keydown", onKeyDown);
@@ -107,7 +122,7 @@ const ProductsSection = () => {
       document.body.style.overflow = "";
       isModalOpenRef.current = false;
     };
-  }, [activeProduct]);
+  }, [activeProduct, filteredProducts]);
 
   const closeActiveProduct = () => {
     // If we pushed a history entry for the modal, go back so the browser history
@@ -195,14 +210,15 @@ const ProductsSection = () => {
         {/* ── Product Grid ── */}
         <motion.div
           id="catalog-results"
-          className="grid grid-cols-1 gap-4 sm:gap-8 lg:gap-12 sm:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5 xl:gap-6"
         >
           <AnimatePresence mode="popLayout">
             {filteredProducts.map((product, index) => (
               <ProductCard
                 key={product.id}
                 product={product}
-                index={index}
+                delay={isMobile ? 0 : (index % 4) * 0.07}
+                reducedMotion={!!reducedMotion}
                 onOpen={setActiveProduct}
               />
             ))}
@@ -238,26 +254,49 @@ const ProductsSection = () => {
                     type="button"
                     onClick={closeActiveProduct}
                     aria-label="Cerrar"
-                    className="absolute right-4 top-4 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-chocolate shadow-sm ring-1 ring-black/10 backdrop-blur transition-colors hover:bg-white"
+                    className="absolute right-2 top-2 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full text-chocolate focus-visible:outline focus-visible:outline-2 focus-visible:outline-chocolate"
                   >
-                    <X className="h-5 w-5" strokeWidth={1.75} />
+                    <span className="grid h-8 w-8 place-items-center rounded-full bg-white/80 shadow-sm backdrop-blur"><X className="h-4 w-4" /></span>
                   </button>
 
-                  <div className="relative h-[38vh] w-full bg-cream sm:h-[45vh] md:h-[85vh] md:w-1/2">
-                    <img data-photo="pastry"
+                  <div className="flex w-full shrink-0 flex-col md:w-1/2">
+                  <div className="relative h-[52vh] w-full overflow-hidden bg-cream md:h-[calc(85vh-3rem)]"
+                    onTouchStart={(event) => { const touch = event.touches[0]; touchStart.current = { x: touch.clientX, y: touch.clientY }; }}
+                    onTouchEnd={(event) => {
+                      const start = touchStart.current;
+                      touchStart.current = null;
+                      if (!start) return;
+                      const touch = event.changedTouches[0];
+                      const dx = touch.clientX - start.x;
+                      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) showAdjacentProduct(dx < 0 ? 1 : -1);
+                    }}>
+                    <AnimatePresence initial={false} custom={direction}>
+                    <motion.img data-photo="pastry"
+                      key={activeProduct.id}
                       src={activeProduct.image}
                       alt={activeProduct.title}
-                      className="h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover"
+                      initial={{ opacity: 0, x: reducedMotion ? 0 : direction * 35 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: reducedMotion ? 0 : direction * -35 }}
+                      transition={{ duration: reducedMotion ? 0 : 0.45, ease: "easeInOut" }}
                     />
+                    </AnimatePresence>
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    {filteredProducts.length > 1 && (
+                      <>
+                        <button type="button" onClick={() => showAdjacentProduct(-1)} aria-label="Imagen anterior" className="absolute left-3 bottom-4 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-chocolate shadow-md"><ChevronLeft className="h-5 w-5" /></button>
+                        <button type="button" onClick={() => showAdjacentProduct(1)} aria-label="Imagen siguiente" className="absolute right-3 bottom-4 grid h-11 w-11 place-items-center rounded-full bg-white/90 text-chocolate shadow-md"><ChevronRight className="h-5 w-5" /></button>
+                      </>
+                    )}
+                  </div>
+                  {filteredProducts.length > 1 && (
+                    <p className="bg-white px-5 pt-4 pb-2 text-center font-sans text-sm font-semibold text-chocolate/75">Deslizá la imagen para ver más</p>
+                  )}
                   </div>
 
                   <div className="flex min-h-0 flex-1 flex-col overflow-y-auto p-6 sm:p-7 md:w-1/2">
-                    <p className="inline-flex w-fit rounded-full bg-rose/10 px-3 py-1 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-rose ring-1 ring-rose/15">
-                      {activeProduct.category}
-                    </p>
-
-                    <h3 className="mt-4 font-serif text-2xl font-semibold leading-tight text-chocolate sm:text-3xl">
+                    <h3 className="font-serif text-2xl font-semibold leading-tight text-chocolate sm:text-3xl">
                       {activeProduct.title}
                     </h3>
 
@@ -270,7 +309,7 @@ const ProductsSection = () => {
                         href={reservationLink(activeProduct.title)}
                         target="_blank"
                         rel="noreferrer"
-                        className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-base font-semibold text-chocolate transition-colors lg:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${getCategoryButtonColors(activeProduct.category)}`}
+                        className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-6 py-3 font-sans text-base font-semibold text-white hover:text-white focus:text-white active:text-white transition-colors lg:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-chocolate ${getCategoryButtonColors(activeProduct.category)}`}
                         onClick={closeActiveProduct}
                       >
                         Reservá ya <ChevronRight className="h-4 w-4 shrink-0" />
