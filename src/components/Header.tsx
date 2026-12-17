@@ -36,6 +36,7 @@ const Header = () => {
   const reducedMotion = useReducedMotion();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [collectionActive, setCollectionActive] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
   const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
@@ -45,9 +46,20 @@ const Header = () => {
 
   useEffect(() => {
     let previousY = window.scrollY;
+    const touch = window.matchMedia("(pointer: coarse)");
+    const collection = document.getElementById("products");
     const update = () => {
       const y = window.scrollY;
       setScrolled(y > 16);
+      const bounds = collection?.getBoundingClientRect();
+      const inCollection = touch.matches && !!bounds &&
+        bounds.top <= 80 && bounds.bottom >= window.innerHeight / 2;
+      setCollectionActive(inCollection);
+      if (inCollection) {
+        setHidden(true);
+        previousY = y;
+        return;
+      }
       if (y < 100) setHidden(false);
       else if (Math.abs(y - previousY) >= 4) {
         setHidden(y > previousY);
@@ -57,7 +69,11 @@ const Header = () => {
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -115,7 +131,13 @@ const Header = () => {
 
   return (
     <>
-      <header className="site-header sticky top-0 z-50" data-scrolled={scrolled} data-hidden={hidden && !mobileOpen} onFocusCapture={() => setHidden(false)}>
+      <header
+        className="site-header sticky top-0 z-50"
+        data-scrolled={scrolled}
+        data-hidden={collectionActive || (hidden && !mobileOpen)}
+        style={collectionActive ? { visibility: "hidden", pointerEvents: "none" } : undefined}
+        onFocusCapture={() => setHidden(false)}
+      >
         <div className="container mx-auto flex h-20 items-center justify-between gap-4 px-6">
           <a href="#" onClick={(event) => navigate(event, "#")} aria-label="Ir al inicio" className="shrink-0">
             <span className="site-header-logo relative block h-[72px] w-[72px]">

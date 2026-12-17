@@ -1,0 +1,193 @@
+.collection-stage {
+
+  isolation:isolate;
+  --light:#8055b3; --shade:#251036; --tone:#51307d;
+}
+.collection-stage,.collection-stage .wipe {
+  background:
+    linear-gradient(180deg, #13091866, transparent 35%, transparent 70%, #13091835),
+    linear-gradient(142deg,var(--light) 4%,var(--tone) 53%,var(--shade) 108%);
+}
+.collection-stage .wipe {
+  position:absolute; inset:0; z-index:-3; pointer-events:none;
+}
+.collection-stage button,.collection-stage a { cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:1em; font:inherit; border-radius:4em }
+.collection-stage a svg { width:1.25em; fill:none; stroke:currentColor; stroke-width:1.7 }
+.collection-stage h2,.collection-stage .deck div,.collection-stage p,.collection-stage a { transition:translate .62s cubic-bezier(.15,.75,.22,1),rotate .8s,scale .35s }
+.collection-stage h2 {
+  position:absolute; top:12.5%; left:0; width:100%; margin:0; text-align:center;
+  font:900 min(18vw,28dvh)/1 "Segoe UI Black","Arial Black",Arial,sans-serif;
+  white-space:nowrap; text-transform:uppercase; letter-spacing:-.04em;
+}
+.collection-stage h2.short { font-size:min(26vw,29dvh) }
+.collection-stage .deck { position:absolute; inset:0; pointer-events:none }
+.collection-stage .deck div { position:absolute; filter:drop-shadow(0 1.8vh 1.6vh #0005) }
+.collection-stage .deck svg { display:block; width:100%; height:100%; overflow:visible }
+.collection-stage .deck div:first-child { inset:29% 27% 12%; z-index:1; filter:drop-shadow(0 3vh 2vh #0007) }
+.collection-stage .deck div:nth-child(2) { width:9%; height:15%; left:16%; top:41%; rotate:-26deg }
+.collection-stage .deck div:nth-child(3) { width:7%; height:13%; right:18%; top:52%; rotate:24deg }
+.collection-stage .deck div:nth-child(4) { width:20%; height:32%; left:-9%; top:43%; rotate:32deg; filter:blur(7px); z-index:2 }
+.collection-stage .deck div:nth-child(5) { width:16%; height:25%; right:-6%; top:19%; rotate:-29deg; filter:blur(6px) }
+.collection-stage[data-slide="2"] .deck div:first-child { rotate:14deg }
+.collection-stage[data-slide="4"] .deck div:nth-child(4),.collection-stage[data-slide="4"] .deck div:nth-child(5) { height:43%; top:36%; filter:blur(4px) }
+.collection-stage[data-slide="4"] .deck div:nth-child(4) { left:13%; rotate:-45deg }
+.collection-stage[data-slide="4"] .deck div:nth-child(5) { right:11%; rotate:12deg }
+.collection-stage[data-slide="4"] .deck div:nth-child(2) { top:35%; left:32%; width:4% }
+.collection-stage[data-slide="4"] .deck div:nth-child(3) { top:68%; right:32%; width:3% }
+.collection-stage article { position:absolute; inset:auto 5.5% 6%; display:flex; justify-content:space-between; align-items:center; pointer-events:none; z-index:3 }
+.collection-stage p { max-width:26vw; font-size:clamp(16px,1.37vw,26px); line-height:1.38; text-wrap:pretty; text-shadow:0 2px 10px #0009 }
+.collection-stage a { pointer-events:auto; background:#fff9ee; color:#12121e; padding:1em 1.4em; font-weight:650; font-size:clamp(15px,1.16vw,22px); text-decoration:none; rotate:-5deg; box-shadow:0 12px 32px #0004 }
+.collection-stage a:hover { scale:1.05; rotate:0deg }
+@keyframes hoverDetail { from { transform:translateY(-4%) rotate(-3deg) } to { transform:translateY(4%) rotate(3deg) } }
+.collection-stage .deck div:not(:first-child) svg { animation:hoverDetail 4s ease-in-out infinite alternate }
+.collection-stage .deck div:nth-child(odd) svg { animation-delay:-2.6s }
+.collection-stage[data-slide="3"] h2 { top:11%; font-size:min(26vw,26dvh) }
+.collection-stage[data-slide="3"] .deck div:first-child { top:38%; bottom:10% }
+.collection-stage .splash {
+  position:absolute; z-index:-1; pointer-events:none;
+  width:var(--width); left:calc(50% - var(--width) / 2);
+  aspect-ratio:3; top:var(--level); margin-top:calc(var(--width) / -6);
+  background:url("./assets/collection-splash.webp") center top / 100% auto no-repeat;
+  filter:drop-shadow(0 2vh 1.7vh #16041238);
+  transition:translate .82s ease-out;
+}
+.collection-stage[data-slide="0"] .splash { --width:min(84vw,139vh); --level:52%; rotate:20deg }
+.collection-stage[data-slide="1"] .splash,.collection-stage[data-slide="2"] .splash {
+  aspect-ratio:2; margin-top:calc(var(--width) / -4);
+  background-image:url("./assets/collection-whip.webp");
+}
+.collection-stage[data-slide="1"] .splash { --width:min(71vw,109vh); --level:53%; rotate:-13deg }
+.collection-stage[data-slide="2"] .splash { --width:min(77vw,118vh); --level:48%; background-position:bottom; rotate:6deg }
+.collection-stage[data-slide="3"] .splash { --width:min(88vw,147vh); --level:57%; background-position:center; rotate:-7deg }
+.collection-stage[data-slide="4"] .splash { --width:min(75vw,128vh); --level:51%; background-position:bottom; scale:-1 1; rotate:-22deg }
+.collection-stage .distance { position:absolute; inset:0; pointer-events:none; z-index:-1 }
+.collection-stage .distance div {
+  position:absolute; width:min(4.6vw,7vh); aspect-ratio:1;
+  filter:blur(2px) saturate(.72); opacity:.37;
+  transition:translate 1.3s ease-out;
+}
+.collection-stage .distance svg { width:100%; height:100%; display:block }
+.collection-stage .distance div:nth-child(1) { left:9%; top:26%; rotate:33deg }
+.collection-stage .distance div:nth-child(2) { left:29%; top:63%; rotate:-35deg; width:min(3.1vw,5vh) }
+.collection-stage .distance div:nth-child(3) { right:27%; top:42%; rotate:46deg; width:min(2.7vw,4vh) }
+.collection-stage .distance div:nth-child(4) { right:11%; top:68%; rotate:-32deg }
+@media(max-aspect-ratio:1/1) {
+  .collection-stage[data-slide] .splash { --width:min(118vw,83dvh); --level:49% }
+  .collection-stage[data-slide="2"] .splash { --width:min(106vw,76dvh); --level:47% }
+  .collection-stage h2 { top:16%; font-size:18vw }
+  .collection-stage h2.short { font-size:26vw }
+  .collection-stage[data-slide="3"] h2 { top:14%; font-size:min(27vw,20dvh) }
+  .collection-stage[data-slide="3"] .deck div:first-child { top:34%; bottom:29% }
+  .collection-stage .distance div { width:7vw; filter:blur(1px) }
+  .collection-stage .distance div:nth-child(1) { top:27%; left:21% }
+  .collection-stage .distance div:nth-child(2) { top:65%; left:9%; width:5vw }
+  .collection-stage .distance div:nth-child(3) { top:34%; right:13%; width:5vw }
+  .collection-stage .distance div:nth-child(4) { top:69%; right:7% }
+  .collection-stage .deck div:first-child { inset:29% 12% 30% }
+  .collection-stage .deck div:nth-child(2) { left:4%; top:28%; width:14% }
+  .collection-stage .deck div:nth-child(3) { right:4%; top:55%; width:10% }
+  .collection-stage .deck div:nth-child(4) { width:27%; left:-14%; top:48% }
+  .collection-stage .deck div:nth-child(5) { width:24%; right:-12%; top:24% }
+  .collection-stage[data-slide="4"] .deck div:nth-child(4),.collection-stage[data-slide="4"] .deck div:nth-child(5) { width:21%; height:30%; top:38% }
+  .collection-stage[data-slide="4"] .deck div:nth-child(4) { left:4% }
+  .collection-stage[data-slide="4"] .deck div:nth-child(5) { right:4% }
+  .collection-stage[data-slide="4"] .deck div:nth-child(2) { top:26%; left:24% }
+  .collection-stage[data-slide="4"] .deck div:nth-child(3) { top:58%; right:32% }
+  .collection-stage article { bottom:11%; flex-direction:column; gap:1.2dvh; align-items:flex-start }
+  .collection-stage p { max-width:90%; font-size:clamp(14px,min(4.1vw,2.3dvh),22px) }
+  .collection-stage a { align-self:flex-end; font-size:clamp(14px,1.8dvh,21px); padding:.83em 1.35em; rotate:-3deg }
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .collection-stage p { font-size:13px; max-width:29vw }
+  .collection-stage a { font-size:13px }
+  .collection-stage .deck div:first-child { inset-inline:36% }
+}
+@keyframes floatCopy { 50% { transform:translateY(-5px) } }
+.collection-stage article p { animation:floatCopy 6s ease-in-out infinite }
+.collection-stage article a { animation:floatCopy 5s 1s ease-in-out infinite }
+.collection-stage article a:hover, .collection-stage article a:focus { animation-play-state:paused }
+.collection-stage nav {
+  display:flex; position:absolute; z-index:5; left:50%; bottom:1.8%;
+  translate:-50% 0; gap:min(.7vw,1vh);
+}
+.collection-stage nav button {
+  width:min(6vw,7.6dvh); aspect-ratio:1; padding:3px;
+  background:transparent; border:2px solid transparent; border-radius:50%;
+  transition:border-color .3s,translate .3s;
+}
+.collection-stage nav img { width:100%; height:100%; border-radius:50%; object-fit:cover; box-shadow:0 4px 12px #0004 }
+.collection-stage nav button[aria-pressed=true] { border-color:#fff9ee }
+.collection-stage nav button:hover { translate:0 -3px }
+.collection-stage nav button:focus-visible { outline:2px solid white; outline-offset:2px }
+@media(max-aspect-ratio:1/1) {
+  .collection-stage nav { gap:1.4vw; bottom:1.3% }
+  .collection-stage nav button { width:min(14vw,8dvh); padding:2px }
+  .collection-stage .deck div:first-child { bottom:34%; top:26% }
+  .collection-stage[data-slide="3"] .deck div:first-child { top:33%; bottom:34% }
+  .collection-stage article p { max-width:100%; font-size:clamp(14px,min(4vw,2.15dvh),22px) }
+}
+@media(max-height:510px) and (orientation:landscape) {
+  .collection-stage nav button { width:min(6.2vw,9dvh); padding:1px }
+  .collection-stage nav { bottom:.6% }
+}
+@media(prefers-reduced-motion:reduce) {
+  .collection-stage * { animation:none !important; transition:none !important }
+}
+
+/* Native page travel pins only the collection, one interval per product. */
+#products { height: calc(100dvh + var(--travel)); }
+.collection-stage {
+  position: relative; height: 100dvh; overflow: hidden;
+  color: #fff9ee; font: 16px "Segoe UI", Arial, sans-serif;
+}
+.collection-stage h2 { color:inherit }
+.collection-stage article { right:max(6%, 96px); left:max(6%, 84px) }
+.collection-stage nav button { display:grid; place-items:stretch }
+.collection-stage nav img { min-height:0; min-width:0 }
+@media (max-aspect-ratio:1/1) {
+  .collection-stage article { left:5.5%; right:5.5%; bottom:max(11%, 78px) }
+  .collection-stage article a { align-self:center; margin:0; rotate:-2deg }
+  .collection-stage nav { left:50%; gap:1vw; bottom:max(1.3%, 12px) }
+  .collection-stage nav button { width:min(calc(19.2vw - 33px),8dvh); padding:1px }
+}
+@media (max-height:640px) and (orientation:landscape) {
+  .collection-stage h2, .collection-stage[data-slide="3"] h2 { top:80px; font-size:min(16vw,21dvh) }
+  .collection-stage article { right:88px; left:5%; bottom:22%; align-items:flex-end }
+  .collection-stage article p { max-width:24vw; font-size:12px }
+  .collection-stage article a { font-size:13px; padding:.7em .9em }
+}
+.collection-pin { position:sticky; top:0; isolation:isolate }
+.collection-preview { position:absolute; inset:0; background:none; pointer-events:none; z-index:1 }
+.collection-stage:is(.scrubbing,.collection-preview) * { animation-play-state:paused }
+@media (max-width: 440px) {
+  .collection-stage article a {
+    margin-right: clamp(0px, 440px - 100vw, 64px);
+    padding-inline: 1em;
+    gap: .6em;
+  }
+}
+@media (pointer:coarse) {
+  #products { position:relative; overflow:clip; height:calc(100dvh + 100svh); scroll-margin-top:-6rem }
+  #products .collection-stage { overflow:clip }
+  #products .collection-pin > .swiper-wrapper {
+    position:absolute; inset:0; pointer-events:none; visibility:hidden;
+    transition-property:transform; transition-timing-function:cubic-bezier(.22,.52,.28,1);
+  }
+}
+/* Swiper sets an inline touch-action on first contact. Reserve vertical
+   gestures for the slider except in the direction that exits the section. */
+@media (pointer:coarse) {
+  #products[data-pan="start"] .collection-pin { touch-action:pan-up pinch-zoom !important }
+  #products[data-pan="end"] .collection-pin { touch-action:pan-down pinch-zoom !important }
+  #products[data-pan="inside"] .collection-pin { touch-action:pan-x pinch-zoom !important }
+  /* Fixed controls are outside Swiper's event tree. Keep taps, but never
+     let a drag starting on a control scroll past an active product. */
+  body:has(#products[data-pan]) :is(.whatsapp-float, footer button[aria-label="Volver al inicio"]) {
+    touch-action:pan-x pinch-zoom;
+  }
+  body:has(#products[data-copy-crossing]) :is(.whatsapp-float, footer button[aria-label="Volver al inicio"]) {
+    opacity:0;
+    pointer-events:none;
+  }
+  .collection-stage.scrubbing article a { pointer-events:none }
+}

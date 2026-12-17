@@ -124,6 +124,7 @@
     grid-template-columns: 100%;
     justify-items: center;
     padding-top: 1rem;
+    padding-bottom: 2rem;
     text-align: center;
   }
   .hero-copy { display: contents; }
