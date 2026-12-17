@@ -7,28 +7,18 @@ import "./GallerySection.css";
 
 import galBack from "@/assets/gal-back.webp";
 
-import amongUs from "@/assets/among-us.webp";
-import batman from "@/assets/batman.webp";
-import bautistaAuto from "@/assets/bautista-auto.webp";
-import benraiza from "@/assets/Benraiza.webp";
-import egresados from "@/assets/egresados.webp";
-import fernet2 from "@/assets/fernet2.webp";
-import harryPotter from "@/assets/harry-Potter.webp";
-import laura from "@/assets/laura.webp";
-import maciel from "@/assets/Maciel.webp";
-import minions from "@/assets/minions.webp";
 
 const images = [
-  { src: minions, alt: "personajes minions" },
-  { src: harryPotter, alt: "harry-Potter" },
-  { src: batman, alt: "Batman" },
-  { src: amongUs, alt: "personaje rojo 3D" },
-  { src: bautistaAuto, alt: "Aauto azul con nombre" },
-  { src: egresados, alt: "Gorro egresado mas estrella" },
-  { src: benraiza, alt: "lavarropas con muñeco" },
-  { src: laura, alt: "útiles escolares coloridos" },
-  { src: maciel, alt: "Piolín y personajes Looney Tunes" },
-  { src: fernet2, alt: "lata de Fernet realista" },
+  { src: "/images/galeria/torta-minions-cumpleanos.webp", alt: "Torta amarilla y azul decorada con figuras de Minions" },
+  { src: "/images/galeria/torta-libro-harry-potter.webp", alt: "Torta rectangular inspirada en Harry Potter, con bufanda y sombrero de mago" },
+  { src: "/images/galeria/torta-batman-negra-amarilla.webp", alt: "Torta negra y amarilla con máscara y emblema de Batman" },
+  { src: "/images/galeria/torta-among-us-tripulante-rojo.webp", alt: "Torta esculpida como un tripulante rojo de Among Us con visor celeste" },
+  { src: "/images/galeria/torta-auto-azul.webp", alt: "Torta con forma de auto azul y nombre personalizado" },
+  { src: "/images/galeria/torta-egresados-birrete-estrella.webp", alt: "Torta rectangular de egresados con birrete negro, estrellas doradas y el año 2023" },
+  { src: "/images/galeria/torta-lavarropas-con-muneco.webp", alt: "Torta con forma de lavarropas blanco y una figura de una persona sentada" },
+  { src: "/images/galeria/torta-utiles-escolares.webp", alt: "Torta blanca decorada con útiles escolares de colores" },
+  { src: "/images/galeria/torta-piolin-looney-tunes.webp", alt: "Torta de dos pisos con Piolín y otros personajes de Looney Tunes" },
+  { src: "/images/galeria/torta-jarra-fernet.webp", alt: "Torta con forma de vaso de fernet, con espuma y una botella en la decoración" },
 ];
 
 const GallerySection = () => {
@@ -110,7 +100,7 @@ const GallerySection = () => {
             href="https://www.facebook.com/luz.de.rosa.2025"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center justify-center rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-colors hover:bg-chocolate hover:shadow-rose/20"
+            className="cta-gradient inline-flex items-center justify-center rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-colors hover:bg-chocolate hover:shadow-rose/20"
           >
             Ver mas Productos en Facebook
           </a>

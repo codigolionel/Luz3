@@ -1,9 +1,10 @@
 import { whatsappLink } from "@/lib/whatsapp";
 import { ChevronRight } from "@/components/ui/BrandIcons";
-import small from "@/assets/pastel-hero-640.webp";
-import medium from "@/assets/pastel-hero-960.webp";
-import cake from "@/assets/pastel-hero-1254.webp";
 import "./Hero.css";
+
+const cake = "/images/torta-rosa-merengues-mariposas-1254.webp";
+const small = "/images/torta-rosa-merengues-mariposas-640.webp";
+const medium = "/images/torta-rosa-merengues-mariposas-960.webp";
 
 export default function Hero() {
   return (
@@ -21,7 +22,7 @@ export default function Hero() {
             <em>especial</em>
           </h1>
           <p>
-            Diseños únicos para cada festejo. Tortas, cupcakes, popcakes y más — con amor artesanal.
+            Tortas personalizadas, cupcakes y popcakes hechos a pedido en Ituzaingó, Buenos Aires.
           </p>
           <a className="order-cta" target="_blank" rel="noopener noreferrer"
             href={whatsappLink("¿Cómo puedo pedir una torta personalizada?")}>

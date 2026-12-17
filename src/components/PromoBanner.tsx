@@ -32,7 +32,7 @@ const PromoBanner = () => {
                 href={whatsappLink("¿Tenés disponibilidad para mi fecha?")}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 mt-8 px-10 py-4 bg-primary text-white text-base font-bold tracking-wide rounded hover:bg-chocolate transition-colors duration-300"
+                className="cta-gradient inline-flex items-center gap-2 mt-8 px-10 py-4 bg-primary text-white text-base font-bold tracking-wide rounded hover:bg-chocolate transition-colors duration-300"
               >
                 Escribime ahora <ChevronRight className="h-4 w-4 shrink-0" />
               </a>

@@ -65,8 +65,9 @@ const ProductCard = forwardRef<HTMLElement, ProductCardProps>(function ProductCa
         <motion.div className="h-full" variants={photoVariants} custom={delay}>
           <img data-photo="pastry"
             src={product.image}
-            alt={product.title}
+            alt={product.imageAlt ?? product.title}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
           />
         </motion.div>

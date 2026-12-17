@@ -35,6 +35,8 @@ const ProductsSection = () => {
   const [direction, setDirection] = useState(1);
   const reducedMotion = useReducedMotion();
   const isMobile = useIsMobile();
+  const animateCatalog = !isMobile && !reducedMotion;
+  const fadeCategories = isMobile && !reducedMotion;
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const isClosing = useRef(false);
@@ -123,8 +125,8 @@ const ProductsSection = () => {
       className="relative overflow-hidden bg-cream pt-20 md:pt-48 pb-24 md:pb-32"
     >
       {/* ── Decorative background elements ── */}
-      <div className="pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] rounded-full bg-rose/[0.04] blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-20 h-[400px] w-[400px] rounded-full bg-gold/[0.06] blur-3xl" />
+      <div className="catalog-glow catalog-glow-rose pointer-events-none absolute -left-40 top-20 h-[500px] w-[500px] rounded-full md:bg-rose/[0.04] md:blur-3xl" />
+      <div className="catalog-glow catalog-glow-gold pointer-events-none absolute -right-32 bottom-20 h-[400px] w-[400px] rounded-full md:bg-gold/[0.06] md:blur-3xl" />
       <div className="pointer-events-none absolute left-1/2 top-0 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
 
       <div className="container relative z-10 mx-auto px-6">
@@ -162,9 +164,9 @@ const ProductsSection = () => {
               <span className="relative" aria-hidden="true">
                 <span className="catalog-preview">
                   {cat === ALL_LABEL ? (
-                    previewImages.map((src) => <img key={src} src={src} alt="" loading="lazy" />)
+                    previewImages.map((src) => <img key={src} src={src} alt="" loading="lazy" decoding="async" />)
                   ) : (
-                    <img src={previews[cat] ?? visibleProducts.find((p) => p.category === cat)?.image} alt="" loading="lazy" />
+                    <img src={previews[cat] ?? visibleProducts.find((p) => p.category === cat)?.image} alt="" loading="lazy" decoding="async" />
                   )}
                 </span>
                 {activeCategory === cat && (
@@ -176,32 +178,39 @@ const ProductsSection = () => {
           ))}
         </div>
 
-        <div className="mt-9 mb-6 flex items-baseline justify-between gap-3 md:mt-12 md:mb-8" aria-live="polite" aria-atomic="true">
-          <h3 className="font-serif text-2xl md:text-4xl text-chocolate">
-            {activeCategory === ALL_LABEL ? "Todos los productos" : activeCategory}
-          </h3>
-          <span className="shrink-0 font-sans text-sm md:text-base font-semibold text-chocolate/80">
-            {filteredProducts.length} {filteredProducts.length === 1 ? "producto" : "productos"}
-          </span>
-        </div>
-
-        {/* ── Product Grid ── */}
-        <motion.div
-          id="catalog-results"
-          className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5 xl:gap-6"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.map((product, index) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                delay={isMobile ? 0 : (index % 4) * 0.07}
-                reducedMotion={!!reducedMotion}
-                onOpen={openProduct}
-              />
-            ))}
+        <div id="catalog-results">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={fadeCategories ? activeCategory : "catalog"}
+              initial={fadeCategories ? { opacity: 0 } : false}
+              animate={fadeCategories ? { opacity: 1, pointerEvents: "auto" } : undefined}
+              exit={fadeCategories ? { opacity: 0, pointerEvents: "none" } : undefined}
+              transition={{ opacity: { duration: 0.44, ease: "easeInOut" } }}
+            >
+              <div className="mt-9 mb-6 flex items-baseline justify-between gap-3 md:mt-12 md:mb-8" aria-live="polite" aria-atomic="true">
+                <h3 className="font-serif text-2xl md:text-4xl text-chocolate">
+                  {activeCategory === ALL_LABEL ? "Todos los productos" : activeCategory}
+                </h3>
+                <span className="shrink-0 font-sans text-sm md:text-base font-semibold text-chocolate/80">
+                  {filteredProducts.length} {filteredProducts.length === 1 ? "producto" : "productos"}
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5 xl:gap-6">
+                <AnimatePresence mode="popLayout">
+                  {filteredProducts.map((product, index) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      delay={(index % 4) * 0.07}
+                      reducedMotion={!animateCatalog}
+                      onOpen={openProduct}
+                    />
+                  ))}
+                </AnimatePresence>
+              </div>
+            </motion.div>
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {/* ── Product Modal ── */}
         {createPortal(
@@ -255,7 +264,7 @@ const ProductsSection = () => {
                       <motion.img data-photo="pastry"
                         key={activeProduct.id}
                         src={activeProduct.image}
-                        alt={activeProduct.title}
+                        alt={activeProduct.imageAlt ?? activeProduct.title}
                         className="absolute inset-0 h-full w-full object-cover"
                         initial={{ opacity: 0, x: reducedMotion ? 0 : direction * 35 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -307,8 +316,8 @@ const ProductsSection = () => {
 
         {/* ── Bottom CTA ── */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={animateCatalog ? { opacity: 0, y: 20 } : false}
+          whileInView={animateCatalog ? { opacity: 1, y: 0 } : undefined}
           viewport={{ once: true, margin: "-50px" }}
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-20 text-center"
@@ -320,7 +329,7 @@ const ProductsSection = () => {
             href={whatsappLink("¿Te puedo contar mi idea?")}
             target="_blank"
             rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-all duration-300 hover:bg-chocolate hover:shadow-rose/20"
+            className="cta-gradient mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-10 py-4 font-sans text-base font-bold tracking-wide text-white shadow-lg shadow-chocolate/20 transition-all duration-300 hover:bg-chocolate hover:shadow-rose/20"
           >
             Contame tu idea y lo armamos. <ChevronRight className="h-4 w-4 shrink-0" />
           </a>

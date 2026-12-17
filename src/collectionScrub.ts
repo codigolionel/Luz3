@@ -3,6 +3,17 @@ import { products } from "./data/collection";
 
 const sources = products.map(product => product.image);
 
+export function collectionCtaFrames(direction: number, entering: boolean): Keyframe[] {
+  const sign = entering ? direction : -direction;
+  const rest = {opacity:1, transform:"none"};
+  const moving = {opacity:1, transform:`translate(${sign * 14}px, 5px) rotate(${sign * 3}deg) scale(.97)`};
+  const hidden = {opacity:0, transform:`translate(${sign * 36}px, 14px) rotate(${sign * 7}deg) scale(.92)`};
+
+  return entering
+    ? [hidden, {...moving, offset:.35}, rest]
+    : [rest, {...moving, offset:.65}, hidden];
+}
+
 // Keep the proposed scene inert until the finger commits to it.
 export function scrubCollection(
   main: HTMLElement, index: number, direction: number, wipe: Animation,
@@ -30,7 +41,7 @@ export function scrubCollection(
   main.classList.add("scrubbing");
 
   // Each animation occupies a subinterval of the same drag, including the background.
-  const tracks = [{animation:wipe,start:.12,end:.89,duration:1500}];
+  const tracks = [{animation:wipe,start:.04,end:.98,duration:1500}];
   wipe.pause();
   function track(node: Element, start:number, end:number, frames: Keyframe[]) {
     const animation = node.animate(frames,{duration:1000,fill:"both",easing:"ease-in-out"});
@@ -38,7 +49,7 @@ export function scrubCollection(
     tracks.push({animation,start,end,duration:1000});
   }
   const rest = {opacity:1, transform:"none"};
-  const parts = [".deck div:first-child", "h2", ".splash", ".distance", "article"];
+  const parts = [".deck div:first-child", "h2", ".splash", ".distance", "article p"];
   parts.forEach((selector,i) => {
     const offset = [29,12,16,8,6][i]*direction;
     track(main.querySelector(selector)!,[.14,.08,.04,0,0][i],[.68,.56,.53,.38,.34][i],
@@ -46,6 +57,9 @@ export function scrubCollection(
     track(preview.querySelector(selector)!,[.19,.39,.36,.53,.61][i],[.8,.88,.88,1,1][i],
       [{opacity:0,transform:"translateY("+offset+"vh) scale(.78)"},rest]);
   });
+  // Bring the next button in while the circular background is still expanding.
+  track(main.querySelector("article a")!, .14, .38, collectionCtaFrames(direction,false));
+  track(preview.querySelector("article a")!, .38, .94, collectionCtaFrames(direction,true));
   const accents = preview.querySelectorAll(".deck div:not(:first-child)");
   main.querySelectorAll(".deck div:not(:first-child)").forEach((node,i) => {
     const x = i%2 ? 24 : -24;

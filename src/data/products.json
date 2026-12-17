@@ -6,63 +6,72 @@
     "title": "Torta Primer Añito",
     "description": "El primer año se celebra a lo grande. Diseño dulce y especial para ese momento único.",
     "category": "Tortas",
-    "image": "/images/products/one.webp"
+    "image": "/images/products/torta-primer-anito-granja.webp",
+    "imageAlt": "Torta rectangular celeste de primer cumpleaños con animales de granja"
   },
   {
     "id": 2,
     "title": "Torta Cumple Color Fest",
     "description": "Alegría en cada color. Torta vibrante y divertida para cumpleaños llenos de personalidad.",
     "category": "Tortas",
-    "image": "/images/products/Mirta.webp"
+    "image": "/images/products/torta-cumpleanos-azul-notas-musicales.webp",
+    "imageAlt": "Torta azul de cumpleaños con notas musicales rojas y amarillas"
   },
   {
     "id": 3,
     "title": "Torta Mariposas Elegance",
     "description": "Tres pisos de pura elegancia. Mariposas delicadas para celebraciones que merecen brillar.",
     "category": "Tortas",
-    "image": "/images/products/mariposas.webp"
+    "image": "/images/products/torta-tres-pisos-mariposas-azules.webp",
+    "imageAlt": "Torta blanca de tres pisos con mariposas azules y velas celestes"
   },
   {
     "id": 4,
     "title": "Torta Camiseta Argentina",
     "description": "La pasión por la celeste en formato torta. Personalizada para festejos bien argentinos.",
     "category": "Tortas",
-    "image": "/images/products/lean-arg.webp"
+    "image": "/images/products/torta-camiseta-argentina-numero-10.webp",
+    "imageAlt": "Torta con forma de camiseta de Argentina, con franjas celestes y número 10"
   },
   {
     "id": 5,
     "title": "Torta Fernet Lovers",
     "description": "Para los que la tienen clara. Torta temática hecha para los verdaderos fanáticos del Fernet.",
     "category": "Tortas",
-    "image": "/images/products/fernet.webp"
+    "image": "/images/products/torta-fernet-con-lata.webp",
+    "imageAlt": "Torta negra inspirada en el fernet, con una lata roja suspendida sobre la decoración"
   },
   {
     "id": 6,
     "title": "Torta Doble Diseño",
     "description": "Dos mundos en una torta. Oscura y vibrante, para cumpleaños que no pasan desapercibidos.",
     "category": "Tortas",
-    "image": "/images/products/doble.webp"
+    "image": "/images/products/torta-doble-diseno-negro-pastel.webp",
+    "imageAlt": "Torta dividida entre una decoración negra con granas y otra en tonos pastel"
   },
   {
     "id": 7,
     "title": "Torta Corazón Celeste",
     "description": "Un corazón hecho torta. Diseño único y tierno para sorprender a quien más querés.",
     "category": "Tortas",
-    "image": "/images/products/corazon-celeste.webp"
+    "image": "/images/products/torta-corazon-celeste-stitch.webp",
+    "imageAlt": "Torta con forma de corazón, con borde celeste y una imagen de Stitch"
   },
   {
     "id": 8,
     "title": "Torta Canasta Floral",
     "description": "Flores artesanales que enamoran. La torta perfecta para celebrar con dulzura y estilo.",
     "category": "Tortas",
-    "image": "/images/products/canasta-blanca.webp"
+    "image": "/images/products/torta-canasta-flores-rosas.webp",
+    "imageAlt": "Torta con forma de canasta rosa y flores de crema"
   },
   {
     "id": 9,
     "title": "Torta Fashion Black",
     "description": "Elegancia pura en cada detalle. Diseño premium inspirado en el lujo para tu festejo.",
     "category": "Tortas",
-    "image": "/images/products/Cami.webp"
+    "image": "/images/products/torta-cartera-negra-dorada.webp",
+    "imageAlt": "Torta con forma de cartera negra, con correa y detalles dorados"
   },
 
   {
@@ -70,7 +79,8 @@
     "title": "Torta Gamer Personalizada",
     "description": "Level up en los festejos. Torta temática gamer hecha con dedicación y detalles únicos.",
     "category": "Tortas",
-    "image": "/images/products/liam.webp"
+    "image": "/images/products/torta-gamer-controles-videojuegos.webp",
+    "imageAlt": "Torta gamer blanca y negra con controles de videojuegos y relieve verde"
   },
 
   { "_comment": "═══ CUPCAKES — 2 productos (15%) ═══" },
@@ -80,35 +90,40 @@
     "title": "Cupcakes Gourmet de Vainilla",
     "description": "Cupcakes gourmet con crema y decoración artesanal. Cantidad a elección.",
     "category": "Cupcakes",
-    "image": "/images/products/cupcakes/Lilo-y-Stitch.webp"
+    "image": "/images/products/cupcakes/cupcakes-lilo-y-stitch.webp",
+    "imageAlt": "Cupcakes en tonos celeste y rosa con figuras de Lilo y Stitch"
   },
   {
     "id": 11,
     "title": "Cupcakes Red Velvet Premium",
     "description": "Cupcakes premium con decoración personalizada, ideales para eventos. Cantidad a elección.",
     "category": "Cupcakes",
-    "image": "/images/products/cupcakes/Mickey-Rey.webp"
+    "image": "/images/products/cupcakes/cupcakes-mickey-azules-dorados.webp",
+    "imageAlt": "Cupcakes azules y dorados con siluetas de Mickey"
   },
   {
     "id": 17,
     "title": "Cupcakes Temáticos Minions",
     "description": "Cupcakes temáticos con decoración personalizada, ideales para cumpleaños infantiles. Cantidad a elección.",
     "category": "Cupcakes",
-    "image": "/images/products/cupcakes/minions.webp"
+    "image": "/images/products/cupcakes/cupcakes-minions-amarillos.webp",
+    "imageAlt": "Cupcakes amarillos decorados con ojos de Minions"
   },
   {
     "id": 18,
     "title": "Cupcakes Panda",
     "description": "Cupcakes con decoración artesanal estilo panda, perfectos para mesas dulces y celebraciones.",
     "category": "Cupcakes",
-    "image": "/images/products/cupcakes/panda.webp"
+    "image": "/images/products/cupcakes/cupcakes-caras-de-panda.webp",
+    "imageAlt": "Cupcakes con caras de panda en blanco y negro"
   },
   {
     "id": 19,
     "title": "Cupcakes Stumble Guys",
     "description": "Cupcakes temáticos con detalles a pedido para festejos gamer e infantiles.",
     "category": "Cupcakes",
-    "image": "/images/products/cupcakes/videojuego-Stumble-Guys.webp"
+    "image": "/images/products/cupcakes/cupcakes-stumble-guys.webp",
+    "imageAlt": "Cupcakes con crema azul y figuras de Stumble Guys de varios colores"
   },
 
   { "_comment": "═══ POPCAKES — 2 productos (13%) ═══" },
@@ -118,28 +133,32 @@
     "title": "Popcakes Clásicos",
     "description": "Popcakes bañados en chocolate con decoración personalizada. Cantidad a elección.",
     "category": "Popcakes",
-    "image": "/images/products/popcakes/Colores.webp"
+    "image": "/images/products/popcakes/popcakes-colores-envueltos.webp",
+    "imageAlt": "Popcakes de varios colores envueltos individualmente"
   },
   {
     "id": 13,
     "title": "Popcakes de Chocolate Blanco",
     "description": "Popcakes con cobertura y decoración artesanal. Cantidad a elección.",
     "category": "Popcakes",
-    "image": "/images/products/popcakes/flores.webp"
+    "image": "/images/products/popcakes/popcakes-rosados-con-flores.webp",
+    "imageAlt": "Popcakes rosados decorados con flores blancas"
   },
   {
     "id": 20,
     "title": "Popcakes Halloween",
     "description": "Popcakes temáticos para Halloween, con detalles artesanales y colores de temporada. Cantidad a elección.",
     "category": "Popcakes",
-    "image": "/images/products/popcakes/halloween.webp"
+    "image": "/images/products/popcakes/popcakes-halloween-negros-rosados.webp",
+    "imageAlt": "Popcakes negros y rosados con telarañas y motivos de Halloween"
   },
   {
     "id": 21,
     "title": "Popcakes en tonos pastel",
     "description": "Popcakes de colores pastel con delicados detalles decorativos.",
     "category": "Popcakes",
-    "image": "/images/products/popcakes/rosayblanco.webp"
+    "image": "/images/products/popcakes/popcakes-tonos-pastel.webp",
+    "imageAlt": "Popcakes en tonos celeste, verde, amarillo y lila"
   },
 
   { "_comment": "═══ OREOS BAÑADAS — 1 producto (7%) ═══" },
@@ -159,27 +178,31 @@
     "title": "Ice Pop Artesanal",
     "description": "Paletas heladas artesanales con decoración personalizada. Cantidad a elección.",
     "category": "Ice Pop",
-    "image": "/images/products/ice-pop/Calamar.webp"
+    "image": "/images/products/ice-pop/ice-pop-juego-del-calamar.webp",
+    "imageAlt": "Paletas verdes y rosas inspiradas en El juego del calamar"
   },
   {
     "id": 22,
     "title": "Ice Pop Capibara",
     "description": "Paletas heladas artesanales con decoración temática capibara, ideales para eventos.",
     "category": "Ice Pop",
-    "image": "/images/products/ice-pop/capibara.webp"
+    "image": "/images/products/ice-pop/ice-pop-capibara.webp",
+    "imageAlt": "Paletas rosadas y beige decoradas con figuras de capibara"
   },
   {
     "id": 23,
     "title": "Ice Pop Rosa",
     "description": "Ice pops artesanales con estética rosa y detalles delicados para mesas dulces.",
     "category": "Ice Pop",
-    "image": "/images/products/ice-pop/color-rosa.webp"
+    "image": "/images/products/ice-pop/ice-pop-rosa-con-lazos.webp",
+    "imageAlt": "Paletas rosas decoradas con lazos y acompañadas de dulces a juego"
   },
   {
     "id": 24,
     "title": "Ice Pop Maravilla",
     "description": "Ice pops temáticos con decoración inspirada en superhéroes, hechos artesanalmente.",
     "category": "Ice Pop",
-    "image": "/images/products/ice-pop/maravilla.webp"
+    "image": "/images/products/ice-pop/ice-pop-mujer-maravilla.webp",
+    "imageAlt": "Paletas rojas, azules y doradas con estrellas, inspiradas en la Mujer Maravilla"
   }
 ]

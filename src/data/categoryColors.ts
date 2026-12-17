@@ -7,4 +7,4 @@ const categoryButtonColors: Record<string, string> = {
 };
 
 export const getCategoryButtonColors = (category: string) =>
-  categoryButtonColors[category] ?? categoryButtonColors.Cupcakes;
+  `cta-gradient ${categoryButtonColors[category] ?? categoryButtonColors.Cupcakes}`;

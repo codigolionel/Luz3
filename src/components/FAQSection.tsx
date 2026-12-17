@@ -3,26 +3,27 @@ import { useState } from "react";
 import { ChevronDown } from "@/components/ui/BrandIcons";
 import { motion } from "framer-motion";
 
+// Texto propuesto para revisión de Romina, incluidos plazos, retiro y pagos.
 const faqs = [
   {
     question: "¿Con cuánta anticipación debo hacer el pedido?",
-    answer: "Recomendamos realizar el pedido con al menos 5 a 7 días de anticipación. Para diseños personalizados complejos o fechas de alta demanda (fines de semana, feriados), lo ideal es reservar con 10 a 14 días.",
+    answer: "Lo ideal es consultar al menos una semana antes. Para diseños más elaborados, reservá con más tiempo.",
   },
   {
     question: "¿Puedo pedir una torta con un diseño específico o temática?",
-    answer: "¡Sí! Trabajamos con diseños totalmente personalizados. Podés enviarnos una foto de referencia, describirnos la temática o contarnos la ocasión y creamos algo único para vos.",
+    answer: "¡Sí! Mandame una foto de referencia o contame tu idea y armamos el diseño juntas.",
   },
   {
     question: "¿Hacen entregas a domicilio o solo retiro?",
-    answer: "[COMPLETAR CON RESPUESTA REAL — ej: Hacemos entregas a domicilio en [zona]. El costo de envío varía según la distancia. También podés coordinar el retiro en nuestro local.]",
+    answer: "Podés coordinar el retiro en Ituzaingó. Si necesitás envío, consultame la disponibilidad y el costo.",
   },
   {
     question: "¿Cuál es el tamaño mínimo disponible y para cuántas porciones?",
-    answer: "[COMPLETAR CON RESPUESTA REAL — ej: El tamaño mínimo es para X porciones. También hacemos porciones individuales como cupcakes, cake pops y más para grupos más pequeños.]",
+    answer: "Contame para cuántas personas es y te recomiendo el tamaño. También podés elegir cupcakes, cake pops o ice pops.",
   },
   {
     question: "¿Cómo se confirma y abona el pedido?",
-    answer: "[COMPLETAR CON RESPUESTA REAL — ej: Para confirmar el pedido se requiere una seña del 50% por transferencia o Mercado Pago. El saldo restante se abona al momento de la entrega o retiro.]",
+    answer: "El pedido se confirma con una seña del 50%. El 50% restante se abona al entregar.",
   },
 ];
 

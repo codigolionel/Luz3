@@ -1,5 +1,5 @@
 import { mobileCollection } from "./mobileCollection";
-import { scrubCollection } from "./collectionScrub";
+import { collectionCtaFrames, scrubCollection } from "./collectionScrub";
 import { scenes, drawLayer } from "./collectionLayers";
 import { products } from "./data/collection";
 import { whatsappLink } from "./lib/whatsapp";
@@ -48,11 +48,13 @@ export function mountCollection(main: HTMLElement) {
     circle.className = "wipe";
     paint(circle);
     main.append(circle);
-    const origin = direction > 0 ? "78% 74%" : "22% 74%";
+    const origin = manual ? "100% 100%" : (direction > 0 ? "78% 74%" : "22% 74%");
+    // CSS measures circle percentages against the diagonal divided by sqrt(2).
+    const radius = manual ? "142%" : "115%";
     const wipe = circle.animate([
       {clipPath:"circle(0% at " + origin + ")"},
-      {clipPath:"circle(115% at " + origin + ")"}
-    ],{duration:1500,easing:"cubic-bezier(.42,0,.25,1)"});
+      {clipPath:"circle(" + radius + " at " + origin + ")"}
+    ],{duration:1500,easing:manual ? "linear" : "cubic-bezier(.42,0,.25,1)"});
     if (manual) {
       wipe.effect?.updateTiming({fill:"both"});
       return wipe;
@@ -111,6 +113,11 @@ export function mountCollection(main: HTMLElement) {
     const outgoing = [...layers,title,description,link,...far,splash].map((node,i) => {
       const opacity = getComputedStyle(node).opacity;
       node.getAnimations().filter(animation => !(animation instanceof CSSAnimation)).forEach(animation => animation.cancel());
+      if (node === link) {
+        return link.animate(collectionCtaFrames(direction,false), {
+          duration:490, easing:"ease-in-out", fill:"forwards",
+        });
+      }
       return node.animate([
         {opacity},
         {opacity:0,transform:"translateY("+ (-direction * (i < 5 ? 12 : 5)) +"vh) scale(.91)"}
@@ -153,6 +160,12 @@ export function mountCollection(main: HTMLElement) {
     [...layers,title,description,link].forEach((node,i) => {
       node.getAnimations().filter(animation => !(animation instanceof CSSAnimation)).forEach(animation => animation.cancel());
       if (!animate) return;
+      if (node === link) {
+        link.animate(collectionCtaFrames(direction,true), {
+          duration:620, delay:210, easing:ease, fill:"backwards",
+        });
+        return;
+      }
       const x = [9,15,-18,24,-24,0,-5,5][i];
       const y = [19,8,15,-12,-15,6,5,5][i] * direction;
       const angle = [12,-26,24,32,-34,0,-4,4][i] * direction;

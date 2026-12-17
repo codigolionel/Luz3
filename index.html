@@ -32,10 +32,30 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "Luz de Rosa",
-      "url": "https://luzderosa.com.ar/",
-      "inLanguage": "es-AR"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://luzderosa.com.ar/#sitio",
+          "name": "Luz de Rosa",
+          "url": "https://luzderosa.com.ar/",
+          "inLanguage": "es-AR",
+          "publisher": { "@id": "https://luzderosa.com.ar/#pasteleria" }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://luzderosa.com.ar/#pasteleria",
+          "name": "Luz de Rosa",
+          "url": "https://luzderosa.com.ar/",
+          "description": "Pastelería artesanal de tortas personalizadas, cupcakes, popcakes y mesas dulces en Ituzaingó, Buenos Aires, Argentina.",
+          "logo": "https://luzderosa.com.ar/images/redesluz.png",
+          "image": "https://luzderosa.com.ar/images/torta-rosa-merengues-mariposas-1254.webp",
+          "areaServed": { "@type": "City", "name": "Ituzaingó, Buenos Aires, Argentina" },
+          "sameAs": [
+            "https://www.instagram.com/luz_de_rosa_pasteleria/",
+            "https://www.facebook.com/luz.de.rosa.2025"
+          ]
+        }
+      ]
     }
   </script>
 </head>

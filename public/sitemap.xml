@@ -1,6 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://luzderosa.com.ar/</loc>
+    <image:image><image:loc>https://luzderosa.com.ar/images/torta-rosa-merengues-mariposas-1254.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-primer-anito-granja.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-cumpleanos-azul-notas-musicales.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-tres-pisos-mariposas-azules.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-camiseta-argentina-numero-10.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-fernet-con-lata.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-doble-diseno-negro-pastel.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-corazon-celeste-stitch.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-canasta-flores-rosas.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-cartera-negra-dorada.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/torta-gamer-controles-videojuegos.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/cupcakes/cupcakes-lilo-y-stitch.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/cupcakes/cupcakes-mickey-azules-dorados.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/cupcakes/cupcakes-minions-amarillos.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/cupcakes/cupcakes-caras-de-panda.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/cupcakes/cupcakes-stumble-guys.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/popcakes/popcakes-colores-envueltos.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/popcakes/popcakes-rosados-con-flores.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/popcakes/popcakes-halloween-negros-rosados.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/popcakes/popcakes-tonos-pastel.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/ice-pop/ice-pop-juego-del-calamar.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/ice-pop/ice-pop-capibara.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/ice-pop/ice-pop-rosa-con-lazos.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/products/ice-pop/ice-pop-mujer-maravilla.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-among-us-tripulante-rojo.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-batman-negra-amarilla.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-auto-azul.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-lavarropas-con-muneco.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-egresados-birrete-estrella.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-jarra-fernet.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-libro-harry-potter.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-utiles-escolares.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-piolin-looney-tunes.webp</image:loc></image:image>
+    <image:image><image:loc>https://luzderosa.com.ar/images/galeria/torta-minions-cumpleanos.webp</image:loc></image:image>
   </url>
 </urlset>

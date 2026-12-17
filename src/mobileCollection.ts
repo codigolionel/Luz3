@@ -175,16 +175,14 @@ export function mobileCollection(
     const outside = bounds.top > 1 ? 1 : end < -1 ? -1 : 0;
     if (entry && released) {
       window.clearTimeout(entryTimer);
-      entryTimer = window.setTimeout(() => {
-        cancelEntry();
-        alignEdge();
-      }, 220);
+      entryTimer = window.setTimeout(cancelEntry, 220);
     }
-    // Absorb momentum in the sticky interval before it can cross the far edge.
+    // Settle at the entry edge after release, with the scene already pinned.
+    // The midpoint also catches a long drag before it can leave the runway.
     const arriving = entry !== 0 && outside !== entry;
     if (arriving) {
       const delta = entry > 0 ? bounds.top : end;
-      if (Math.abs(delta) > (end - bounds.top) / 2) {
+      if (Math.abs(delta) > 1 && (released || Math.abs(delta) > travel / 2)) {
         window.scrollBy({top:delta,behavior:"instant"});
       }
     }

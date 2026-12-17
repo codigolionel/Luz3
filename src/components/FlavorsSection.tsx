@@ -1,7 +1,7 @@
 import OrderCTA from "@/components/OrderCTA";
-import flavorVanilla from "@/assets/flavor-vanilla.webp";
-import flavorChoco from "@/assets/flavor-choco-cake.webp";
-import flavorRedvelvet from "@/assets/flavor-redvelvet.webp";
+import flavorVanilla from "@/assets/ingredientes-para-pasteleria.webp";
+import flavorChoco from "@/assets/preparacion-torta-artesanal.webp";
+import flavorRedvelvet from "@/assets/porcion-torta-frambuesas.webp";
 import { motion } from "framer-motion";
 
 const features = [
@@ -9,18 +9,21 @@ const features = [
     title: "Ingredientes frescos, sin conservantes",
     description: "Productos de calidad, seleccionados para que cada bocado sea rico y natural.",
     image: flavorVanilla,
+    imageAlt: "Huevos, harina, manteca, leche y limones sobre la mesa de preparación",
     bgClass: "bg-[#f38b66]"
   },
   {
     title: "Diseño personalizado para cada ocasión",
     description: "Desde cumpleaños hasta baby showers, cada torta es única.",
     image: flavorChoco,
+    imageAlt: "Aplicación a mano de una cobertura clara sobre una torta redonda",
     bgClass: "bg-[#f8b2cc]"
   },
   {
     title: "Elaboración artesanal y profesionalismo",
     description: "Hecho a mano con dedicación, como en una pastelería de barrio de toda la vida.",
     image: flavorRedvelvet,
+    imageAlt: "Porción de torta de capas con relleno claro y frambuesas",
     bgClass: "bg-[#7eb6ab]"
   },
 ];
@@ -66,7 +69,7 @@ const FlavorsSection = () => {
               <div className="pastry-panel relative mt-auto w-full h-64 md:h-72 shrink-0 overflow-hidden rounded-t-[1.25rem]">
                 <img data-photo="ingredients"
                   src={feature.image}
-                  alt={feature.title}
+                  alt={feature.imageAlt}
                   loading="lazy"
                   className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                 />

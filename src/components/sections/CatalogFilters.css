@@ -41,6 +41,10 @@
 .catalog-filters button[aria-pressed="true"] .catalog-preview { outline-color: #d81b60; }
 .catalog-filters button[aria-pressed="true"] { color: #ad144d; font-weight: 800; }
 .catalog-filters button:focus-visible { outline: 2px solid #783ba5; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .catalog-glow-rose { background-image: radial-gradient(circle closest-side, hsl(var(--rose) / 4%), transparent); }
+  .catalog-glow-gold { background-image: radial-gradient(circle closest-side, hsl(var(--gold) / 6%), transparent); }
+}
 @media (max-width: 639px) {
   .catalog-filters { margin-inline: -.875rem; column-gap: 0; }
   .catalog-filters button {

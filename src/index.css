@@ -272,6 +272,9 @@ main article [class*="from-black/40"],
 @layer components {
   .order-cta { @apply inline-flex min-h-12 max-w-full items-center justify-center gap-2 rounded-xl bg-primary px-7 py-3 text-center font-sans text-base font-bold leading-normal text-white shadow-sm hover:bg-chocolate; }
 }
+.order-cta, .cta-gradient {
+  background-image: linear-gradient(135deg, transparent, rgb(0 0 0 / 16%));
+}
 /* A gentle hover pace across all actions, also on mouse-out. */
 a, button { transition-property: color, background-color, border-color, box-shadow, transform, opacity; transition-duration: 800ms !important; transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
 main p[class*="text-foreground/60"], main p[class*="text-chocolate/60"] { color: hsl(var(--foreground) / 0.82); }
