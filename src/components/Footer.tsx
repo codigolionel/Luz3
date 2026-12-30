@@ -184,7 +184,7 @@ const Footer = () => {
         </div>
 
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-6 pb-24 text-center text-sm text-white/80 lg:flex-row lg:px-14 lg:pb-8">
-          <p>© {new Date().getFullYear()} Linel. Todos los derechos reservados.</p>
+          <p>© {new Date().getFullYear()} Luz de Rosa. Todos los derechos reservados.</p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <a href="/politica-de-privacidad.html" target="_blank" rel="noopener noreferrer" className="footer-link">Política de privacidad</a>
             <a href="https://linel.com.ar" target="_blank" rel="noopener noreferrer" className="footer-link inline-flex items-center gap-0">
