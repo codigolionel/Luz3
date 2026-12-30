@@ -18,11 +18,11 @@ export default function Hero() {
         </div>
         <div className="hero-copy">
           <h1 id="hero-title">
-            Una torta única,<br /> para un momento{" "}
+            Una Torta única,<br /> para un momento{" "}
             <em>especial</em>
           </h1>
           <p>
-            Tortas personalizadas, cupcakes y popcakes hechos a pedido en Ituzaingó, Buenos Aires.
+            Tortas personalizadas, cupcakes y popcakes hechos a pedido, con dedicación en cada detalle.
           </p>
           <a className="order-cta" target="_blank" rel="noopener noreferrer"
             href={whatsappLink("¿Cómo puedo pedir una torta personalizada?")}>
